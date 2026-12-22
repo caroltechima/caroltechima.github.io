@@ -212,7 +212,6 @@
     box-shadow: 4px 4px 0 var(--ink); transition: background-color .25s;
   }
   .stream h3 { font-size: 1.4rem; font-weight: 800; font-stretch: 85%; line-height: 1.1; }
-  .mine { position: absolute; top: -13px; right: 18px; font-size: .8rem; font-weight: 700; padding: 2px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--pink); }
   .stream p { font-size: 1rem; line-height: 1.5; }
   .is-after .stream { background: #F4FFFA; }
   .sample {
@@ -230,13 +229,12 @@
   .is-after span[data-after], .is-after b[data-after] { display: inline; }
   .illus { font-size: .85rem; color: var(--muted); margin-top: 16px; }
 
-  /* Media placeholder */
-  .media {
-    margin-top: 32px; aspect-ratio: 16 / 9; max-height: 620px; width: 100%;
-    display: grid; place-items: center; text-align: center; padding: 24px;
-    border: 2px dashed var(--violet); border-radius: 20px; color: var(--violet); font-weight: 600;
-    background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px); background-size: 20px 20px;
-  }
+  /* Videos */
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 28px; margin-top: clamp(32px, 5vw, 56px); }
+  .video { display: grid; gap: 12px; }
+  .video video { width: 100%; aspect-ratio: 1920 / 946; display: block; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); background: var(--paper); }
+  .video figcaption { font-size: 1rem; max-width: 60ch; }
+  .videos[hidden], .video[hidden] { display: none; }
   .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
   .split ul { list-style: none; display: grid; gap: 10px; }
   .split li { padding-left: 22px; position: relative; max-width: 52ch; }
@@ -277,8 +275,8 @@
     <h1>Making our design system <span style="white-space:nowrap">AI-ready</span></h1>
     <p class="summary">Before AI could design with our system, the system had to be readable by it. We reorganized tokens and icons, wrote a contract for every component and a rule book for token usage, and gave it all one home. Everything that came after runs on this.</p>
     <dl class="facts">
-      <div><dt>My role</dt><dd>Design engineer, mainly icons</dd></div>
-      <div><dt>Team</dt><dd>Design system team</dd></div>
+      <div><dt>Done by</dt><dd>The design system team</dd></div>
+      <div><dt>Where I helped</dt><dd>Icons in the Fusion Observatory</dd></div>
       <div><dt>Year</dt><dd>2026</dd></div>
       <div><dt>Series</dt><dd>Part 1 of 3</dd></div>
     </dl>
@@ -293,7 +291,7 @@
 
     <section class="section" id="before-after">
       <h2>What we changed</h2>
-      <p class="lead">Five pieces of work, done as a team. Flip the switch to see each one before and after.</p>
+      <p class="lead">Five pieces of work, all done together as a team. Flip the switch to see each one before and after.</p>
       <div class="switch-bar">
         <button class="switch" id="switch" type="button" role="switch" aria-checked="false"><span class="track"><span class="knob"></span></span>Make it AI-ready</button>
         <span class="state-note" id="state-note" aria-live="polite">Showing: made for people</span>
@@ -311,7 +309,6 @@
         </article>
 
         <article class="stream">
-          <span class="mine">My part</span>
           <h3>Icons</h3>
           <p data-before>A big library you browsed by eye. If you didn't know an icon's name, you didn't find it.</p>
           <p data-after>Every icon has a name, the other words people use for it, and a category. People and agents search by meaning, anyone can add a missing icon through the chat, and teams can recolor icons to fit their product.</p>
@@ -342,7 +339,7 @@
         </article>
 
         <article class="stream">
-          <h3>One home for the system</h3>
+          <h3>One home: the Fusion Observatory</h3>
           <p data-before>Knowledge scattered across Figma, docs and people's heads.</p>
           <p data-after>One site for the whole system, rebuilt from the repo on every change: foundations, icons, product adoption, and a chat that answers from the system.</p>
           <div class="sample" aria-hidden="true">
@@ -354,21 +351,33 @@
       <p class="illus">Examples are illustrative, not real tokens or components.</p>
     </section>
 
-    <section class="section">
+    <section class="section" id="observatory">
       <div class="split">
-        <h2>My part: icons</h2>
+        <h2>The Fusion Observatory</h2>
         <div>
-          <p class="lead">I focused on icons: making them easy to find, add and adapt, for people and for agents.</p>
+          <p class="lead">The Observatory is where the whole system lives, built by the team and rebuilt from the repo on every change. Anyone can browse foundations, components, icons and illustrations, see how products adopt the system, and ask a chat agent that answers from it.</p>
+          <p class="lead">I helped deliver the icons and illustrations area:</p>
           <ul style="margin-top:20px">
-            <li>A catalogue to browse every icon and illustration.</li>
-            <li>An alias map, so an icon can be found by any word people use for it.</li>
-            <li>A categories map that groups icons by what they're for.</li>
-            <li>Adding new icons through the chat, where an agent takes the request and checks it.</li>
+            <li>A catalogue to browse every icon and illustration, filtered by product and type.</li>
+            <li>Icon details: sizes, export formats, aliases and icons with a similar meaning.</li>
+            <li>An alias map and a categories map, so an icon can be found by any word people use for it.</li>
             <li>A recolor tool, so each team can get icons in the colors its product needs.</li>
+            <li>Adding a new icon through the chat: anyone can ask, the agent prepares the request, and the team receives a pull request with the requester's name on it.</li>
           </ul>
         </div>
       </div>
-      <div class="media">Screenshots and a video of the icon catalogue go here</div>
+
+      <div class="videos">
+        <figure class="video">
+          <video src="recolor-icons.mp4" controls muted playsinline preload="metadata" aria-label="Screen recording: browsing the icon catalogue, recoloring icons, switching to dark mode and opening icon details."></video>
+          <figcaption><b>Browse, recolor and inspect.</b> Filtering the catalogue, recoloring the set, dark mode, and the details of an icon.</figcaption>
+        </figure>
+        <figure class="video">
+          <video src="add-icon.mp4" controls muted playsinline preload="metadata" aria-label="Screen recording: asking the chat for a bread icon, filling in the request, and sending it to the design system team."></video>
+          <figcaption><b>Add an icon through the chat.</b> From "I need a bread icon" to a request the team can review. The wait while the pull request opens is sped up.</figcaption>
+        </figure>
+      </div>
+      <p class="illus">Some product names are blurred in the recordings.</p>
     </section>
 
     <section class="section">
@@ -418,6 +427,24 @@
   </section>
 </main>
 
+<script>
+// Hide a video until its file exists (e.g. right after publishing, before the upload).
+(function () {
+  const videos = [...document.querySelectorAll('.video video')];
+  const note = document.querySelector('#observatory .illus');
+  const refresh = () => {
+    const shown = videos.filter(v => !v.closest('figure').hidden).length;
+    if (note) note.hidden = shown === 0;
+    const wrap = document.querySelector('.videos');
+    if (wrap) wrap.hidden = shown === 0;
+  };
+  videos.forEach(v => {
+    const hide = () => { v.closest('figure').hidden = true; refresh(); };
+    v.addEventListener('error', hide);
+    if (v.error) hide();
+  });
+})();
+</script>
 <script>
 (function () {
   const sw = document.getElementById('switch');
