@@ -65,6 +65,7 @@
     overflow: hidden;
     background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px);
     background-size: 24px 24px;
+    border-bottom: 2px solid var(--ink);
   }
   .hero-copy { position: relative; z-index: 1; padding: clamp(112px, 17vh, 168px) var(--gutter) 0; }
   .hero-name {
@@ -83,15 +84,6 @@
     line-height: 1.4;
     font-weight: 500;
   }
-  .ground {
-    position: absolute; left: 0; right: 0; bottom: 0; z-index: 20;
-    height: 72px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 0 var(--gutter);
-    border-top: 2px solid var(--ink);
-    background: var(--canvas);
-  }
-  .hint { font-size: 1rem; font-weight: 500; }
 
   /* Playground pieces */
   .playground {
@@ -223,6 +215,10 @@
   .outputs .node:last-child { background: var(--sun); }
   .arrow { width: 28px; height: 14px; }
 
+  .project + .project { margin-top: clamp(64px, 9vw, 120px); padding-top: clamp(64px, 9vw, 120px); border-top: 2px solid var(--ink); }
+  .project-link { margin-top: 28px; }
+  .series-intro { max-width: 52ch; font-size: clamp(1.125rem, 1.6vw, 1.375rem); margin: -16px 0 clamp(40px, 6vw, 72px); }
+  .part-tag { display: inline-block; margin-bottom: 14px; font-size: .9rem; font-weight: 700; padding: 2px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--sun); }
   .project--next {
     display: block;
     margin-top: clamp(48px, 7vw, 96px);
@@ -250,11 +246,9 @@
   }
   @media (max-width: 480px) {
     .hero-name { font-size: 21vw; }
-    .hint-extra { display: none; }
     .nav-links .pill { padding: .35em .8em; font-size: .9rem; }
     .nav-name { display: none; }
     .nav { justify-content: flex-end; }
-    .hint { font-size: .9rem; }
   }
 </style>
 </head>
@@ -291,48 +285,100 @@
       <div class="piece p-token" data-name="Spacing / 8" data-radius="8" data-optional>8px</div>
       <div class="piece p-swatch is-violet" data-name="Color / Violet 600" data-radius="12" data-optional><span class="swatch"></span><span class="hex">#5B3DF5</span></div>
     </div>
-
-    <div class="ground">
-      <p class="hint">Pick up a component and throw it.<span class="hint-extra"> Tap one to use it.</span></p>
-      <button class="pill" id="drop" type="button">Drop them again</button>
-    </div>
   </section>
 
   <section class="section work" id="work">
     <h2 class="section-title">Selected work</h2>
+    <p class="series-intro">Three pieces of one effort: getting a design system ready for AI, then putting it to work for designers and PMs.</p>
 
     <article class="project">
       <div>
-        <h3>Design system plugin for AI agents and prototyping tools</h3>
-        <p>A plugin of skills that brings the design system into AI agents and prototyping tools, so what they generate uses the right components, tokens and patterns across products.</p>
+        <span class="part-tag">Part 1</span>
+        <h3>Making our design system AI-ready</h3>
+        <p>Before AI could design with our system, it had to be able to read it. We reorganized tokens and icons, wrote a contract for every component and a rule book for token usage, and gave it all one home. I worked mainly on the icons.</p>
         <dl class="project-meta">
-          <div><dt>Role</dt><dd>Design and build</dd></div>
+          <div><dt>Role</dt><dd>Design engineer, icons</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
         </dl>
+        <a class="pill project-link" href="work/ai-ready-design-system.html">Read the case study</a>
       </div>
 
-      <figure class="flow" aria-label="Diagram: the design system feeds a plugin of skills, which AI agents and prototyping tools use.">
+      <figure class="flow" aria-label="Diagram: design knowledge scattered across Figma, docs and people's heads becomes organized tokens, icons, contracts and a rule book, which the plugin and the contribution model build on.">
         <div class="node">
-          <strong>Design system</strong>
-          <div class="swatches"><i style="background:var(--violet)"></i><i style="background:var(--pink)"></i><i style="background:var(--sun)"></i><i style="background:var(--mint)"></i></div>
-          <ul><li>Components</li><li>Tokens</li><li>Patterns</li></ul>
+          <strong>Made for people</strong>
+          <ul><li>Figma libraries</li><li>Docs</li><li>People's heads</li></ul>
         </div>
         <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
         <div class="node node--plugin">
-          <strong>Plugin skills</strong>
-          <ul><li>Pick the right component</li><li>Apply tokens</li><li>Follow patterns</li></ul>
+          <strong>Readable by AI</strong>
+          <ul><li>Tokens with intent</li><li>Searchable icons</li><li>Contracts and rules</li></ul>
         </div>
         <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
         <div class="outputs">
-          <div class="node"><strong>AI agents</strong>Consistent screens</div>
-          <div class="node"><strong>Prototyping tools</strong>On-brand prototypes</div>
+          <div class="node"><strong>Part 2</strong>The plugin</div>
+          <div class="node"><strong>Part 3</strong>Contribution model</div>
         </div>
       </figure>
     </article>
 
-    <article class="project--next">
-      <h3>Next case study</h3>
-      <p>Add another project here: the problem, what you made, and what changed because of it.</p>
+    <article class="project">
+      <div>
+        <span class="part-tag">Part 2</span>
+        <h3>Teaching Claude our design system</h3>
+        <p>A Claude plugin, built and shipped from one GitHub repo, that lets 50+ designers and PMs prototype with real components, ask the design system questions, and check their work against its rules.</p>
+        <dl class="project-meta">
+          <div><dt>Role</dt><dd>Design engineer</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+        </dl>
+        <a class="pill project-link" href="work/design-system-plugin.html">Read the case study</a>
+      </div>
+
+      <figure class="flow" aria-label="Diagram: the design system feeds a plugin of skills, which designers and PMs use in Claude to prototype, ask and check.">
+        <div class="node">
+          <strong>Design system</strong>
+          <div class="swatches"><i style="background:var(--violet)"></i><i style="background:var(--pink)"></i><i style="background:var(--sun)"></i><i style="background:var(--mint)"></i></div>
+          <ul><li>Components</li><li>Tokens</li><li>Rules and decisions</li></ul>
+        </div>
+        <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
+        <div class="node node--plugin">
+          <strong>Plugin skills</strong>
+          <ul><li>Prototype</li><li>Ask</li><li>Stay aligned</li></ul>
+        </div>
+        <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
+        <div class="outputs">
+          <div class="node"><strong>Designers</strong>On-brand prototypes</div>
+          <div class="node"><strong>PMs</strong>Answers from the system</div>
+        </div>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div>
+        <span class="part-tag">Part 3</span>
+        <h3>A contribution model for prototyping</h3>
+        <p>When someone prototyping needs a component, pattern or token the design system doesn't have, Claude notices. It helps them send a request, and the design system team receives it already triaged, with a recommendation to accept it or redirect it.</p>
+        <dl class="project-meta">
+          <div><dt>Role</dt><dd>Skills and panel UI</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+        </dl>
+      </div>
+
+      <figure class="flow" aria-label="Diagram: while prototyping, Claude detects a gap in the design system, sends a request, and the team gets it triaged with a recommendation to accept or redirect.">
+        <div class="node">
+          <strong>Prototyping</strong>
+          <ul><li>Needs a component, pattern or token that doesn't exist</li></ul>
+        </div>
+        <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
+        <div class="node node--plugin">
+          <strong>Request</strong>
+          <ul><li>Gap detected</li><li>Context attached</li><li>Sent to the team</li></ul>
+        </div>
+        <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
+        <div class="outputs">
+          <div class="node"><strong>Accept</strong>Becomes part of the system</div>
+          <div class="node"><strong>Redirect</strong>To what already exists</div>
+        </div>
+      </figure>
     </article>
   </section>
 
@@ -360,8 +406,6 @@
 (function () {
   const hero = document.getElementById('top');
   const playground = document.getElementById('playground');
-  const ground = hero.querySelector('.ground');
-  const dropBtn = document.getElementById('drop');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const STEP = 1000 / 60;
   const MAX_GENERATED = 10;
@@ -375,7 +419,7 @@
 
   // If the physics library can't load, lay the pieces out as a still pile.
   if (!window.Matter) {
-    const floor = hero.clientHeight - ground.offsetHeight;
+    const floor = hero.clientHeight;
     let x = 24, row = 0;
     visiblePieces().forEach(el => {
       const w = el.offsetWidth, h = el.offsetHeight;
@@ -384,7 +428,6 @@
       x += w + 16;
     });
     hero.classList.add('is-ready');
-    dropBtn.hidden = true;
     return;
   }
 
@@ -434,7 +477,7 @@
     engine = Engine.create();
     engine.gravity.y = 1.1;
     W = hero.clientWidth;
-    H = hero.clientHeight - ground.offsetHeight;
+    H = hero.clientHeight;
     const t = 200;
     const walls = [
       Bodies.rectangle(W / 2, H + t / 2, W + 2 * t, t, { isStatic: true, friction: .8 }),
@@ -557,14 +600,6 @@
     Composite.add(engine.world, item.body);
     render();
   }
-
-  dropBtn.addEventListener('click', () => {
-    removeGenerated();
-    items.forEach((it, i) => placeAbove(it, i));
-    if (reduceMotion.matches) settle();
-    render();
-    start();
-  });
 
   let lastWidth = 0, resizeTimer;
   window.addEventListener('resize', () => {

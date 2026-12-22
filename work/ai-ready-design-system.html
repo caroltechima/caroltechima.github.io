@@ -1,1 +1,435 @@
-sha256:f27788e750ba93b10e56ed265c3522b5ec59943b7abe484836268c48d7895ab4:/home/claude/portfolio/work/ai-ready-design-system.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making our design system AI-ready, Carolina Techima</title>
+<meta name="description" content="Case study: how our design system team made the system readable by AI, with organized tokens and icons, component contracts, a token rule book and one home for it all.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/standard.css">
+<style>
+  :root {
+    --canvas: #EDEDF2;
+    --paper: #FFFFFF;
+    --ink: #17153A;
+    --muted: #5a587a;
+    --violet: #5B3DF5;
+    --pink: #FF5FA2;
+    --sun: #FFC93C;
+    --mint: #2ED69B;
+    --dots: #C5C4D6;
+    --gutter: clamp(20px, 4vw, 48px);
+    --font: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { font-family: var(--font); background: var(--canvas); color: var(--ink); font-size: 1.125rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: .4em;
+    padding: .4em 1em;
+    border: 2px solid var(--ink); border-radius: 999px;
+    background: var(--paper); box-shadow: 2px 2px 0 var(--ink);
+    font: 600 1rem/1.4 var(--font); color: var(--ink); text-decoration: none; white-space: nowrap;
+    cursor: pointer;
+    transition: transform .12s, box-shadow .12s, background-color .12s;
+  }
+  .pill:hover { background: var(--sun); }
+  .pill:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+
+  .nav { position: absolute; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; padding: 18px var(--gutter); pointer-events: none; }
+  .nav a { pointer-events: auto; }
+
+  .wrap { padding-inline: var(--gutter); }
+  .section { padding-block: clamp(64px, 9vw, 120px); }
+  .section + .section { padding-top: 0; }
+  h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 800; font-stretch: 75%; line-height: .9; margin-bottom: 24px; }
+  .lead { max-width: 60ch; font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+  .lead + .lead { margin-top: 1em; }
+
+  /* Hero */
+  .hero {
+    padding: clamp(120px, 18vh, 180px) var(--gutter) clamp(56px, 8vw, 96px);
+    background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px);
+    background-size: 24px 24px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .hero h1 { font-size: clamp(3.5rem, 10.5vw, 10rem); font-weight: 800; font-stretch: 75%; line-height: .82; max-width: 11ch; letter-spacing: -.01em; }
+  .hero .summary { max-width: 52ch; margin-top: clamp(24px, 4vw, 40px); font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.4; font-weight: 500; }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 40px; }
+  .facts dt { font-size: .875rem; color: var(--muted); }
+  .facts dd { font-weight: 600; }
+
+  /* What people can do */
+  .jobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+  .job h3 { display: inline-block; font-size: 1.05rem; padding: .3em .9em; border: 2px solid var(--ink); border-radius: 999px; box-shadow: 2px 2px 0 var(--ink); margin-bottom: 14px; }
+  .job p { max-width: 34ch; }
+  .job--prototype h3 { background: var(--violet); color: #fff; }
+  .job--ask h3 { background: var(--mint); }
+  .job--align h3 { background: var(--sun); }
+  .job--contribute h3 { background: var(--pink); }
+
+  /* How it fits together */
+  .loop {
+    margin-top: 40px; padding: clamp(20px, 3vw, 36px);
+    border: 2px solid var(--ink); border-radius: 20px; background-color: var(--paper);
+    background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px); background-size: 20px 20px;
+  }
+  .loop-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1.1fr auto 1fr; align-items: center; gap: 12px; }
+  .node { border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); box-shadow: 3px 3px 0 var(--ink); padding: 14px 16px; font-size: .95rem; line-height: 1.4; }
+  .node strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .node--repo { background: var(--ink); color: #fff; box-shadow: 3px 3px 0 var(--violet); }
+  .node--claude { background: var(--violet); color: #fff; }
+  .node ul { list-style: none; display: grid; gap: 4px; }
+  .arrow { width: 28px; height: 14px; }
+  .return {
+    margin-top: 20px; padding: 10px 16px; border: 2px dashed var(--ink); border-radius: 12px;
+    font-size: .95rem; text-align: center; background: var(--canvas);
+  }
+
+  /* Skills map */
+  .map-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .95rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 24px; align-items: start; margin-top: 32px; }
+  .map {
+    overflow-x: auto; border: 2px solid var(--ink); border-radius: 20px; background-color: var(--paper);
+    padding: 16px 16px 8px;
+  }
+  table { border-collapse: separate; border-spacing: 0; }
+  th, td { padding: 0; }
+  .group-row th { padding: 0 3px 8px; }
+  .band { display: block; font-size: .8rem; font-weight: 700; text-align: center; padding: 3px 8px; border: 2px solid var(--ink); border-radius: 999px; white-space: nowrap; }
+  .band--prototype { background: var(--violet); color: #fff; }
+  .band--ask { background: var(--mint); }
+  .band--align { background: var(--sun); }
+  .band--contribute { background: var(--pink); }
+  .skill-h { vertical-align: bottom; height: 172px; }
+  .skill-btn {
+    display: block; margin: 0 auto 6px; padding: 10px 5px; min-width: 34px;
+    border: 2px solid transparent; border-radius: 999px; background: none;
+    font: 600 .9rem/1 var(--font); color: var(--ink); cursor: pointer;
+    writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
+  }
+  .skill-btn:hover { border-color: var(--ink); }
+  .skill-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--c); color: var(--on, var(--ink)); }
+  .source-h { text-align: left; padding-right: 12px; }
+  .source-btn {
+    display: block; width: 100%; min-width: 210px; text-align: left; padding: 8px 12px;
+    border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer;
+    font: inherit; color: var(--ink);
+  }
+  .source-btn:hover { border-color: var(--ink); }
+  .source-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--canvas); }
+  .source-btn b { display: block; font-size: .98rem; }
+  .source-btn small { display: block; font-size: .82rem; color: var(--muted); line-height: 1.3; font-weight: 500; }
+  td { width: 42px; height: 56px; text-align: center; border-top: 1px solid #E4E3EE; }
+  tbody tr:first-child td, tbody tr:first-child th { border-top: 0; }
+  th.source-h { border-top: 1px solid #E4E3EE; }
+  tbody tr:first-child th.source-h { border-top: 0; }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink); background: var(--c); vertical-align: middle; }
+  .dot--opt { background: var(--paper); border: 3px solid var(--c); box-shadow: 0 0 0 1px var(--ink); width: 14px; height: 14px; }
+  .none { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--dots); vertical-align: middle; }
+  .legend .dot { --c: var(--ink); }
+  .legend .dot--opt { --c: var(--ink); box-shadow: none; }
+  .is-col { background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .is-dim { opacity: .22; }
+  .map * { transition: opacity .15s; }
+
+  /* Detail panel */
+  .panel {
+    position: sticky; top: 84px;
+    border: 2px solid var(--ink); border-radius: 20px; background: var(--paper);
+    box-shadow: 4px 4px 0 var(--ink); padding: 24px;
+  }
+  .panel-tag { display: inline-block; font-size: .85rem; font-weight: 700; padding: 2px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--c); color: var(--on, var(--ink)); }
+  .panel h3 { font-size: 1.75rem; font-weight: 800; font-stretch: 85%; line-height: 1.05; margin: 12px 0 6px; }
+  .panel .what { color: var(--muted); }
+  .says { margin-top: 18px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px 14px 14px 4px; background: var(--canvas); font-weight: 500; }
+  .says span { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); }
+  .steps { list-style: none; margin-top: 18px; display: grid; gap: 10px; counter-reset: step; }
+  .steps li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 1rem; line-height: 1.4; counter-increment: step; }
+  .steps li::before { content: counter(step); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .85rem; font-weight: 700; }
+  .who { display: inline-block; font-size: .75rem; font-weight: 700; padding: 0 7px; border: 1.5px solid var(--ink); border-radius: 999px; margin-right: 4px; vertical-align: 1px; }
+  .who--you { background: var(--sun); }
+  .who--claude { background: var(--violet); color: #fff; }
+  .who--check { background: var(--mint); }
+  .panel h4 { font-size: .95rem; margin-top: 20px; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button, .chips span {
+    font: 600 .85rem/1.3 var(--font); padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink);
+  }
+  .chips span.opt { border-style: dashed; }
+  .chips button { cursor: pointer; }
+  .chips button:hover { background: var(--sun); }
+  .outcome { margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--ink); font-weight: 600; }
+
+  /* Outcome + placeholders */
+  .numbers { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 32px; }
+  .number { min-width: 220px; padding: 20px 24px; border: 2px solid var(--ink); border-radius: 16px; background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+  .number b { display: block; font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; font-stretch: 75%; line-height: .9; }
+  .number--todo { border-style: dashed; border-color: var(--violet); color: var(--violet); box-shadow: none; background: transparent; }
+
+  .closing { background: var(--violet); color: #fff; padding: clamp(64px, 9vw, 120px) var(--gutter); }
+  .closing h2 { font-size: clamp(2.5rem, 7vw, 6rem); }
+  .closing .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+  @media (max-width: 1080px) {
+    .map-layout { grid-template-columns: 1fr; }
+    .panel { position: static; }
+    .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .loop-row { grid-template-columns: 1fr; }
+    .loop-row .arrow { transform: rotate(90deg); justify-self: center; }
+  }
+  @media (max-width: 560px) {
+    .jobs { grid-template-columns: 1fr; }
+    .source-btn { min-width: 150px; }
+    .source-btn small { display: none; }
+  }
+</style>
+<style>
+  /* Before / after switch */
+  .switch-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
+  .switch {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: .5em 1.1em .5em .55em; border: 2px solid var(--ink); border-radius: 999px;
+    background: var(--paper); box-shadow: 3px 3px 0 var(--ink);
+    font: 700 1.1rem/1.2 var(--font); color: var(--ink); cursor: pointer;
+  }
+  .switch .track { position: relative; width: 3.2em; height: 1.8em; border: 2px solid var(--ink); border-radius: 999px; background: var(--canvas); transition: background-color .2s; flex: none; }
+  .switch .knob { position: absolute; top: 3px; left: 3px; width: calc(1.8em - 10px); height: calc(1.8em - 10px); border-radius: 50%; background: var(--ink); transition: transform .2s; }
+  .switch[aria-checked="true"] .track { background: var(--mint); }
+  .switch[aria-checked="true"] .knob { transform: translateX(1.4em); }
+  .state-note { color: var(--muted); }
+  .streams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; margin-top: 28px; }
+  .stream {
+    position: relative; display: flex; flex-direction: column; gap: 14px;
+    padding: 22px; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper);
+    box-shadow: 4px 4px 0 var(--ink); transition: background-color .25s;
+  }
+  .stream h3 { font-size: 1.4rem; font-weight: 800; font-stretch: 85%; line-height: 1.1; }
+  .mine { position: absolute; top: -13px; right: 18px; font-size: .8rem; font-weight: 700; padding: 2px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--pink); }
+  .stream p { font-size: 1rem; line-height: 1.5; }
+  .is-after .stream { background: #F4FFFA; }
+  .sample {
+    margin-top: auto; padding: 12px 14px; border: 2px dashed var(--dots); border-radius: 12px; background: var(--canvas);
+    font-size: .92rem; line-height: 1.45; min-height: 112px;
+  }
+  .is-after .sample { border-style: solid; border-color: var(--ink); background: var(--paper); }
+  .sample b { font-size: 1rem; }
+  .sample .k { color: var(--muted); }
+  .tag { display: inline-block; font-size: .8rem; font-weight: 600; padding: 1px 8px; border: 1.5px solid var(--ink); border-radius: 999px; margin: 2px 2px 0 0; background: var(--paper); }
+  .sw-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); vertical-align: -2px; margin-right: 4px; }
+  [data-after] { display: none; }
+  .is-after [data-before] { display: none; }
+  .is-after [data-after] { display: revert; }
+  .is-after span[data-after], .is-after b[data-after] { display: inline; }
+  .illus { font-size: .85rem; color: var(--muted); margin-top: 16px; }
+
+  /* Media placeholder */
+  .media {
+    margin-top: 32px; aspect-ratio: 16 / 9; max-height: 620px; width: 100%;
+    display: grid; place-items: center; text-align: center; padding: 24px;
+    border: 2px dashed var(--violet); border-radius: 20px; color: var(--violet); font-weight: 600;
+    background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px); background-size: 20px 20px;
+  }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+  .split ul { list-style: none; display: grid; gap: 10px; }
+  .split li { padding-left: 22px; position: relative; max-width: 52ch; }
+  .split li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); background: var(--pink); }
+
+  /* Next parts */
+  .next-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; margin-top: 28px; }
+  .part { display: block; padding: 22px; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); box-shadow: 4px 4px 0 var(--ink); text-decoration: none; transition: transform .12s, box-shadow .12s; }
+  a.part:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .part small { display: block; font-size: .9rem; color: var(--muted); font-weight: 600; }
+  .part b { display: block; font-size: 1.4rem; font-weight: 800; font-stretch: 85%; line-height: 1.1; margin: 4px 0 8px; }
+  .part span { display: block; font-size: 1rem; }
+
+  /* Reading list */
+  .reading { list-style: none; margin-top: 28px; border-top: 2px solid var(--ink); }
+  .reading li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 40px; padding: 20px 0; border-bottom: 1px solid var(--dots); }
+  .reading a { font-weight: 700; font-size: 1.1rem; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .reading a:hover { color: var(--violet); }
+  .reading .by { display: block; font-size: .9rem; color: var(--muted); margin-top: 2px; }
+  .reading p { font-size: 1rem; max-width: 58ch; }
+
+  @media (max-width: 860px) {
+    .split, .reading li { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stream, .switch .track, .switch .knob { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="pill" href="../index.html#work">Back to all work</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Making our design system <span style="white-space:nowrap">AI-ready</span></h1>
+    <p class="summary">Before AI could design with our system, the system had to be readable by it. We reorganized tokens and icons, wrote a contract for every component and a rule book for token usage, and gave it all one home. Everything that came after runs on this.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Design engineer, mainly icons</dd></div>
+      <div><dt>Team</dt><dd>Design system team</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Series</dt><dd>Part 1 of 3</dd></div>
+    </dl>
+  </section>
+
+  <div class="wrap">
+    <section class="section">
+      <h2>Why it had to come first</h2>
+      <p class="lead">Our design system was made for people. It lived in Figma libraries and docs, and a lot of its intent lived in people's heads: why a token exists, when a component is the wrong choice, which icon means what.</p>
+      <p class="lead">People can ask a colleague. An AI agent can't. It only follows what it can read, so before we could teach Claude the system, we had to write the system down.</p>
+    </section>
+
+    <section class="section" id="before-after">
+      <h2>What we changed</h2>
+      <p class="lead">Five pieces of work, done as a team. Flip the switch to see each one before and after.</p>
+      <div class="switch-bar">
+        <button class="switch" id="switch" type="button" role="switch" aria-checked="false"><span class="track"><span class="knob"></span></span>Make it AI-ready</button>
+        <span class="state-note" id="state-note" aria-live="polite">Showing: made for people</span>
+      </div>
+
+      <div class="streams" id="streams">
+        <article class="stream">
+          <h3>Tokens</h3>
+          <p data-before>Names made sense to the people who created them. Why a token existed, and what replaced an old one, lived in people's heads.</p>
+          <p data-after>Every token sits in a family with a stated purpose, light and dark values, and what it replaces. Agents choose by meaning, not by color.</p>
+          <div class="sample" aria-hidden="true">
+            <div data-before><span class="sw-dot" style="background:#D92D20"></span><b>red-600</b><br><span class="k">#D92D20</span><br><span class="k">Used for… it depends who you ask</span></div>
+            <div data-after><span class="sw-dot" style="background:#D92D20"></span><b>text-danger</b><br><span class="k">For:</span> text that warns about a destructive action<br><span class="k">Light and dark:</span> yes<br><span class="k">Replaces:</span> red-text-old</div>
+          </div>
+        </article>
+
+        <article class="stream">
+          <span class="mine">My part</span>
+          <h3>Icons</h3>
+          <p data-before>A big library you browsed by eye. If you didn't know an icon's name, you didn't find it.</p>
+          <p data-after>Every icon has a name, the other words people use for it, and a category. People and agents search by meaning, anyone can add a missing icon through the chat, and teams can recolor icons to fit their product.</p>
+          <div class="sample" aria-hidden="true">
+            <div data-before><b>icon-142.svg</b><br><span class="k">No description</span><br><span class="k">Search "put away": no results</span></div>
+            <div data-after><b>archive</b><br><span class="k">Also found as:</span> <span class="tag">put away</span><span class="tag">store</span><span class="tag">box</span><br><span class="k">Category:</span> Actions</div>
+          </div>
+        </article>
+
+        <article class="stream">
+          <h3>Component contracts</h3>
+          <p data-before>Guidance spread across docs, Figma descriptions and review comments.</p>
+          <p data-after>One contract per component: what it's for, its parts, when to use it and when not to. Written once, read by people and agents.</p>
+          <div class="sample" aria-hidden="true">
+            <div data-before><b>Dialog</b><br><span class="k">"See the Figma description"</span><br><span class="k">"Ask in the design system channel"</span></div>
+            <div data-after><b>Dialog</b><br><span class="k">Use for:</span> a decision that blocks the task<br><span class="k">Not for:</span> long forms, use a side panel<br><span class="k">Parts:</span> title, body, up to two actions</div>
+          </div>
+        </article>
+
+        <article class="stream">
+          <h3>Token rule book</h3>
+          <p data-before>Rules people learned by getting feedback in design reviews.</p>
+          <p data-after>Written rules for which token family goes on which property, applied automatically to any screen.</p>
+          <div class="sample" aria-hidden="true">
+            <div data-before><b>Review comment</b><br><span class="k">"We don't use that gray for text."</span><br><span class="k">Found after the screen was built</span></div>
+            <div data-after><b>Text color</b><br><span class="k">Rule:</span> text tokens only<br><span class="k">Checked:</span> on every screen, while it's built</div>
+          </div>
+        </article>
+
+        <article class="stream">
+          <h3>One home for the system</h3>
+          <p data-before>Knowledge scattered across Figma, docs and people's heads.</p>
+          <p data-after>One site for the whole system, rebuilt from the repo on every change: foundations, icons, product adoption, and a chat that answers from the system.</p>
+          <div class="sample" aria-hidden="true">
+            <div data-before><b>Where is it?</b><br><span class="k">Figma, the docs site, a wiki page, someone's notes</span></div>
+            <div data-after><b>One site</b><br><span class="tag">Foundations</span><span class="tag">Icons</span><span class="tag">Adoption</span><span class="tag">Contribute</span><span class="tag">Chat</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="illus">Examples are illustrative, not real tokens or components.</p>
+    </section>
+
+    <section class="section">
+      <div class="split">
+        <h2>My part: icons</h2>
+        <div>
+          <p class="lead">I focused on icons: making them easy to find, add and adapt, for people and for agents.</p>
+          <ul style="margin-top:20px">
+            <li>A catalogue to browse every icon and illustration.</li>
+            <li>An alias map, so an icon can be found by any word people use for it.</li>
+            <li>A categories map that groups icons by what they're for.</li>
+            <li>Adding new icons through the chat, where an agent takes the request and checks it.</li>
+            <li>A recolor tool, so each team can get icons in the colors its product needs.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="media">Screenshots and a video of the icon catalogue go here</div>
+    </section>
+
+    <section class="section">
+      <h2>What it made possible</h2>
+      <p class="lead">With the system written down, the next two pieces of work could build on it.</p>
+      <div class="next-parts">
+        <a class="part" href="design-system-plugin.html"><small>Part 2</small><b>Teaching Claude our design system</b><span>A plugin that lets 50+ designers and PMs prototype, ask and check against the rules.</span></a>
+        <a class="part" href="../index.html#work"><small>Part 3</small><b>A contribution model for prototyping</b><span>Gaps found while prototyping become triaged requests to the design system team.</span></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What we read</h2>
+      <p class="lead">The articles that shaped how we approached it as a team.</p>
+      <ul class="reading">
+        <li>
+          <div><a href="https://learn.thedesignsystem.guide/p/how-id-build-a-design-system-if-i">How I'd build a design system if I started over in 2026</a><span class="by">Romina Kavcic</span></div>
+          <p>When components are cheap to generate, a system's value moves to curation, recorded decisions and documentation AI can read.</p>
+        </li>
+        <li>
+          <div><a href="https://learn.thedesignsystem.guide/p/why-your-design-system-is-the-most">Why your design system is the most important asset in the AI era</a><span class="by">Romina Kavcic</span></div>
+          <p>The system becomes infrastructure. What lasts is the intent it captures: what tokens mean, how things are named, when to use what.</p>
+        </li>
+        <li>
+          <div><a href="https://learn.thedesignsystem.guide/p/the-self-healing-design-system">The self-healing design system</a><span class="by">Romina Kavcic</span></div>
+          <p>Agents can find and fix drift on their own, but only on a solid base of clear names and written-down intent.</p>
+        </li>
+        <li>
+          <div><a href="https://www.aidesign.guide/">The AI Design Guide</a><span class="by">Romina Kavcic</span></div>
+          <p>Guides, prompts and tools for working with AI agents in design, design systems and design engineering.</p>
+        </li>
+        <li>
+          <div><a href="https://josefrichter.design/blog/design-factories">You too need a design factory</a><span class="by">Josef Richter</span></div>
+          <p>Turn brand rules and past decisions into a setup where agents make the work, checks verify it, and every gap becomes a new rule.</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="closing">
+    <h2>Want to hear more?</h2>
+    <p class="lead">I'm happy to walk through how we structured the system and what we'd do differently.</p>
+    <div class="links">
+      <a class="pill" href="../index.html#contact">Get in touch</a>
+      <a class="pill" href="design-system-plugin.html">Next: Part 2</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const sw = document.getElementById('switch');
+  const streams = document.getElementById('streams');
+  const note = document.getElementById('state-note');
+  sw.addEventListener('click', () => {
+    const on = sw.getAttribute('aria-checked') !== 'true';
+    sw.setAttribute('aria-checked', String(on));
+    streams.classList.toggle('is-after', on);
+    note.textContent = on ? 'Showing: made for people and AI' : 'Showing: made for people';
+  });
+})();
+</script>
+</body>
+</html>
