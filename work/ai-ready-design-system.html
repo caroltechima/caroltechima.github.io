@@ -326,6 +326,11 @@
   .o-tile { display: grid; place-items: center; height: 58px; border: 1px solid var(--o-line); border-radius: 9px; background: #fff; }
   .o-tile svg { width: 22px; height: 22px; }
   .o-tile[hidden] { display: none; }
+  .o-check { display: flex; align-items: center; gap: 6px; font-size: 11.5px; cursor: pointer; }
+  .o-check input { width: 14px; height: 14px; margin: 0; accent-color: #F97316; }
+  .o-tile--old { position: relative; color: #9A9AA6; background: #FAFAFB; }
+  .o-tile--old::after { content: "Deprecated"; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); padding: 0 5px; border-radius: 4px; background: #FDF0D5; color: #A16207; font-size: 8.5px; font-weight: 600; }
+  .o-tile--old svg { margin-top: -10px; }
   .o-preview { display: grid; place-items: center; flex: 1; border-radius: 10px; background: var(--o-soft); }
   .o-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
   .o-name { font: 650 12.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -356,8 +361,10 @@
   .o-swatch i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
   .o-swatch[aria-pressed="true"] { border-color: var(--o-text); box-shadow: inset 0 0 0 1px var(--o-text); }
   .o-chat { display: flex; flex-direction: column; gap: 4px; flex: 1; overflow: hidden; justify-content: flex-end; }
-  .o-msg { max-width: 90%; padding: 5px 9px; border-radius: 10px; font-size: 11.5px; animation: o-in .25s ease-out; }
+  .o-msg { max-width: 97%; padding: 4px 8px; border-radius: 10px; font-size: 11px; animation: o-in .25s ease-out; }
   .o-msg--me { align-self: flex-end; background: #F97316; color: #fff; border-bottom-right-radius: 3px; }
+  .o-msg--icon { display: flex; gap: 6px; align-items: flex-start; }
+  .o-msg--icon svg { flex: none; margin-top: 1px; }
   .o-msg--agent { align-self: flex-start; background: var(--o-soft); border-bottom-left-radius: 3px; }
   .o-status { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; animation: o-in .25s ease-out; }
   .o-status i { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #16A34A; color: #fff; font-style: normal; font-size: 10px; }
@@ -490,8 +497,7 @@
           <div class="obs" data-mini="alias"></div></li>
         <li class="built-card built-card--half"><div><h3>Recolor and export</h3><p>Each team picks a color token and the whole set follows, in light and dark. From any icon they export SVG, PNG or ICO in the sizes they need, already recolored, or copy the SVG.</p></div><div class="obs" data-mini="recolor"></div></li>
         <li class="built-card built-card--half"><div><h3>Adding an icon through the chat</h3><p>Anyone can ask for a missing icon. The agent finds out it's missing, grabs it from Phosphor directly, prepares the request with them, and the design system team receives a pull request with the requester's name on it.</p></div><div class="obs" data-mini="chat"></div></li>
-        <li class="built-card built-card--pic"><div><h3>One icon per meaning</h3><p>Many icons were different drawings of the same idea. We kept one icon for each meaning and deprecated the rest. Search "trash" and you get <b>trash</b>; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are marked Deprecated, and stay hidden unless you tick Show deprecated.</p></div>
-          <img src="../images/icons-deprecated-trash.webp" width="2000" height="913" loading="lazy" alt="The icon catalogue searched for trash, with Show deprecated ticked: 5 results. The trash icon is current; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are each marked Deprecated."></li>
+        <li class="built-card built-card--half"><div><h3>One icon per meaning</h3><p>Many icons were different drawings of the same idea. We kept one icon for each meaning and deprecated the rest. Search "trash" and you get <b>trash</b>; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are marked Deprecated, and stay hidden unless you tick Show deprecated.</p></div><div class="obs" data-mini="deprecated"></div></li>
       </ol>
 
       <div class="split split--sub">
@@ -638,7 +644,12 @@
     bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/>',
     pin: '<path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
     tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
-    download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
+    download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    bread: '<path d="M6 11a4 4 0 0 1 1-8h10a4 4 0 0 1 1 8v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M10 11v2M14 11v2"/>',
+    'ic-trash': '<path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13M10 10v7M14 10v7"/>',
+    'ic_delete': '<path fill="currentColor" stroke="none" d="M6 8h12l-1 12H7zM5 5h14v2H5zM10 3h4v1.5h-4z"/>',
+    'ic_delete_sweep': '<path fill="currentColor" stroke="none" d="M3 9h10l-1 11H4zM2 6h12v2H2zM15 9h6v2h-6zM15 13h5v2h-5zM15 17h3v2h-3z"/>',
+    'ic_delete_forever': '<path fill="currentColor" stroke="none" d="M6 8h12l-1 12H7zM5 5h14v2H5z"/><path stroke="#fff" d="M10 11.5l4 5M14 11.5l-4 5"/>'
   };
   const svg = (k, size = 24) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">${P[k]}</svg>`;
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -717,6 +728,18 @@
       paint();
     },
 
+    deprecated(el) {
+      const all = [['trash', false], ['ic-trash', true], ['ic_delete', true], ['ic_delete_sweep', true], ['ic_delete_forever', true]];
+      el.innerHTML = `<div class="o-head"><b>Icons</b><span class="o-count" aria-live="polite"></span></div>
+        <div class="o-search">${svg('search', 14)}<span>trash</span></div>
+        <label class="o-check"><input type="checkbox" checked> Show deprecated</label>
+        <div class="o-grid">${all.map(([n, old]) => `<div class="o-tile${old ? ' o-tile--old' : ''}" title="${n}${old ? ' (deprecated)' : ''}" ${old ? 'hidden' : ''}>${svg(n, 22)}<span class="sr-only">${n}${old ? ', deprecated' : ''}</span></div>`).join('')}</div>`;
+      const box = el.querySelector('input'), count = el.querySelector('.o-count'), old = [...el.querySelectorAll('.o-tile--old')];
+      const apply = () => { old.forEach(t => { t.hidden = !box.checked; }); count.textContent = box.checked ? '5 results' : '1 result'; };
+      box.addEventListener('change', apply);
+      apply();
+    },
+
     chat(el) {
       el.innerHTML = `<div class="o-head"><b>Observatory chat</b></div>
         <div class="o-chat" aria-live="polite"></div>
@@ -724,9 +747,9 @@
       const box = el.querySelector('.o-chat'), send = el.querySelector('.o-send'), draft = el.querySelector('.o-compose span');
       const steps = [
         '<div class="o-msg o-msg--me">I need a bread icon</div>',
-        '<div class="o-msg o-msg--agent">Not in Fusion yet. Found <b>bread</b> on Phosphor.</div>',
-        '<div class="o-status"><i>✓</i>Pull request opened</div>',
-        '<div class="o-status"><i>✓</i>Approved: new package released</div>'
+        '<div class="o-msg o-msg--agent">No bread icon in Fusion yet.</div>',
+        '<div class="o-msg o-msg--me">add a bread icon from Phosphor</div>',
+        `<div class="o-msg o-msg--agent o-msg--icon">${svg('bread', 18)}<span>Grabbed Phosphor's outline <b>bread</b> icon and set up the request.</span></div>`
       ];
       let timer = null;
       send.addEventListener('click', () => {
