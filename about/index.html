@@ -81,7 +81,7 @@
   @media (max-width: 600px) { .msg { max-width: 100%; } .msg.bot { max-width: calc(100% - 42px); } .log { padding: 16px; } }
   .msg.user { align-self: flex-end; background: var(--violet); color: #fff; border-bottom-right-radius: 6px; }
   .msg.bot { align-self: flex-start; background: var(--canvas); border-bottom-left-radius: 6px; position: relative; margin-left: 42px; max-width: calc(85% - 42px); }
-  .msg.bot::before { content: ""; position: absolute; left: -42px; bottom: 0; width: 32px; height: 32px; background: url(techimer.svg) center / contain no-repeat; }
+  .msg.bot::before { content: ""; position: absolute; left: -42px; bottom: 0; width: 32px; height: 32px; background: url(techimate.svg) center / contain no-repeat; }
   .msg.bot a { color: var(--violet); font-weight: 600; }
   .msg.thinking::after { content: ""; display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -2px;
     background: var(--ink); animation: blink 1s steps(2) infinite; }
@@ -125,8 +125,8 @@
     </div>
     <div class="chat" id="chat" role="region" aria-labelledby="chat-title" data-endpoint="https://about-chat.carol-techima.workers.dev/chat">
       <div class="chat-head">
-        <div class="who"><img class="avatar" src="techimer.svg" alt="" width="52" height="52"><h2 id="chat-title">Ask me anything</h2></div>
-        <p class="note">Techimer, my assistant, answers from what I've written about myself and my work. If he doesn't know, he says so.</p>
+        <div class="who"><img class="avatar" src="techimate.svg" alt="" width="52" height="52"><h2 id="chat-title">Ask me anything</h2></div>
+        <p class="note">Techimate, my assistant, answers from what I've written about myself and my work. If he doesn't know, he says so.</p>
       </div>
       <div class="log" id="log" aria-live="polite"></div>
       <div class="suggest" id="suggest">
@@ -140,7 +140,7 @@
         <input id="q" name="q" type="text" maxlength="600" autocomplete="off" placeholder="Ask about Carolina…" required>
         <button class="pill" type="submit" id="send">Ask</button>
       </form>
-      <p class="fine">Techimer runs on an open AI model on Cloudflare. Answers can be wrong; for anything important, <a href="mailto:carol.techima@gmail.com">email Carolina</a>. Questions aren't stored on this site.</p>
+      <p class="fine">Techimate runs on an open AI model on Cloudflare. Answers can be wrong; for anything important, <a href="mailto:carol.techima@gmail.com">email Carolina</a>. Questions aren't stored on this site.</p>
     </div>
   </section>
 
