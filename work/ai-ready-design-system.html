@@ -239,7 +239,7 @@
   /* Videos */
   .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 28px; margin-top: clamp(32px, 5vw, 56px); }
   .video { display: grid; gap: 12px; }
-  .video { margin-top: clamp(32px, 5vw, 56px); }
+  .video { margin-top: clamp(32px, 5vw, 56px); max-width: 860px; }
   .video video { width: 100%; aspect-ratio: 16 / 9; display: block; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); background: var(--paper); }
   .video figcaption { font-size: 1rem; max-width: 60ch; }
   .videos[hidden], .video[hidden] { display: none; }
@@ -284,6 +284,8 @@
 
   /* Screenshot */
   .shot { display: grid; gap: 12px; margin-top: clamp(32px, 5vw, 56px); }
+  .section.section--divided { margin-top: clamp(16px, 3vw, 40px); padding-top: clamp(56px, 8vw, 96px); border-top: 2px dashed var(--muted); }
+  #observatory h2 { font-size: clamp(3rem, 7.5vw, 7rem); line-height: .85; }
   .obs-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
   .obs-split .shot { margin-top: 0; }
   @media (max-width: 860px) { .obs-split { grid-template-columns: 1fr; } }
@@ -356,9 +358,9 @@
   .o-result small { display: block; color: var(--o-muted); font-size: 10.5px; }
   .o-result mark { background: #FFE7A3; color: inherit; border-radius: 3px; padding: 0 2px; }
   .o-empty { color: var(--o-muted); font-size: 11px; }
-  .o-stage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 0; justify-items: center; align-content: center; flex: 1; border-radius: 10px; background: var(--o-soft); transition: background-color .2s; }
+  .o-stage { display: grid; place-items: center; flex: 1; border-radius: 10px; background: var(--o-soft); transition: background-color .2s; }
   .o-stage.is-dark { background: #17171C; }
-  .o-stage svg { width: 26px; height: 26px; transition: color .2s; }
+  .o-stage svg { width: 64px; height: 64px; transition: color .2s; }
   .o-swatches { display: flex; justify-content: space-between; }
   .o-swatch { width: 34px; height: 26px; border: 1px solid var(--o-line); border-radius: 999px; background: #fff; display: grid; place-items: center; }
   .o-swatch i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
@@ -419,7 +421,7 @@
       <p class="lead">Five pieces of work, done together as a team. Flip the switch to see each one before and after.</p>
       <div class="switch-bar">
         <button class="switch" id="switch" type="button" role="switch" aria-checked="false"><span class="track"><span class="knob"></span></span>Make it AI-ready</button>
-        <span class="state-note" id="state-note" aria-live="polite">Showing: made for people</span>
+        <span class="state-note" id="state-note" aria-live="polite">Made for people</span>
       </div>
 
       <div class="streams" id="streams">
@@ -455,27 +457,27 @@
 
         <article class="stream">
           <div class="stream-head"><h3>Token rule book</h3><span class="ship-tag ship-tag--plugin" data-after>plugin</span></div>
-          <p data-before>Rules people learned by getting feedback in design reviews.</p>
+          <p data-before>There was no rule book. Token guidance was spread across Confluence pages and Slack messages.</p>
           <p data-after>Written rules for which token family goes on which property, applied automatically to any screen.</p>
           <div class="sample" aria-hidden="true">
-            <div data-before><b>Review comment</b><br><span class="k">"We don't use that gray for text."</span><br><span class="k">Found after the screen was built</span></div>
+            <div data-before><b>Slack thread</b><br><span class="k">"Which gray do we use for text?"</span><br><span class="k">Answered in a thread, or a Confluence page, if you found it</span></div>
             <div data-after><b>Text color</b><br><span class="k">Rule:</span> text tokens only<br><span class="k">Checked:</span> on every screen, while it's built</div>
           </div>
         </article>
 
         <article class="stream">
           <h3>One home: the Fusion Observatory</h3>
-          <p data-before>Knowledge scattered across Figma, docs and people's heads.</p>
+          <p data-before>The Observatory didn't exist yet. The system had several homes, and they weren't in sync.</p>
           <p data-after>One site for the whole system, rebuilt from the repo on every change: foundations, component contracts, icons, product adoption, and a chat that answers from the system.</p>
           <div class="sample" aria-hidden="true">
-            <div data-before><b>Where is it?</b><br><span class="k">Figma, the docs site, a wiki page, someone's notes</span></div>
+            <div data-before><b>Where is it?</b><br><span class="k">Figma, Confluence, Slack, the docs site, and they don't always agree</span></div>
             <div data-after><b>One site</b><br><span class="tag">Foundations</span><span class="tag">Component contracts</span><span class="tag">Icons</span><span class="tag">Adoption</span><span class="tag">Contribute</span><span class="tag">Chat</span></div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="observatory">
+    <section class="section section--divided" id="observatory">
       <div class="obs-split">
         <div>
           <h2>The Fusion Observatory</h2>
@@ -620,7 +622,7 @@
     const on = sw.getAttribute('aria-checked') !== 'true';
     sw.setAttribute('aria-checked', String(on));
     streams.classList.toggle('is-after', on);
-    note.textContent = on ? 'Showing: made for people and AI' : 'Showing: made for people';
+    note.textContent = on ? 'Made for people and AI' : 'Made for people';
   });
 })();
 </script>
@@ -684,7 +686,7 @@
     },
 
     alias(el) {
-      el.innerHTML = `<label class="o-search">${svg('search', 14)}<span class="sr-only">Search icons</span><input type="search" value="put away" autocomplete="off" spellcheck="false"></label>
+      el.innerHTML = `<label class="o-search">${svg('search', 14)}<span class="sr-only">Search icons</span><input type="search" value="trash" autocomplete="off" spellcheck="false"></label>
         <div class="o-chips" role="group" aria-label="Try a word">${['put away', 'bin', 'bread'].map(t => `<button type="button" class="o-chip">${t}</button>`).join('')}</div>
         <ul class="o-results" aria-live="polite"></ul>`;
       const input = el.querySelector('input'), list = el.querySelector('.o-results');
@@ -709,7 +711,7 @@
       const T = [['Primary', '#5B3DF5', '#A99BFF'], ['Success', '#1F9D6B', '#4FD69C'], ['Warning', '#C27C0E', '#F2B544'], ['Error', '#D93A2B', '#FF7A6B']];
       let tok = T[3], dark = false;
       el.innerHTML = `<div class="o-head"><b>Recolor</b><span class="o-seg" role="group" aria-label="Theme"><button type="button" aria-pressed="true">Light</button><button type="button" aria-pressed="false">Dark</button></span></div>
-        <div class="o-stage">${['archive', 'trash', 'bell', 'tag', 'pin', 'download'].map(n => svg(n, 26)).join('')}</div>
+        <div class="o-stage">${svg('trash', 64)}</div>
         <div class="o-swatches" role="group" aria-label="Color token">${T.map(t => `<button type="button" class="o-swatch" style="--c:${t[1]}" aria-pressed="${t === tok}" aria-label="${t[0]}" title="${t[0]}"><i></i></button>`).join('')}</div>`;
       const stage = el.querySelector('.o-stage');
       const paint = () => { stage.classList.toggle('is-dark', dark); stage.style.color = dark ? tok[2] : tok[1]; };
