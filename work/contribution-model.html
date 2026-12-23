@@ -180,7 +180,7 @@
     <section class="section" id="film">
       <h2>See it in 40 seconds</h2>
       <figure class="film">
-        <video src="contribution-model.mp4" controls muted playsinline preload="metadata" aria-label="Screen recording: a designer asks Claude for a prototype. Claude checks the design system, finds nothing for a week-hours grid, and records it as a new piece. In the prototype, the designer switches between the list the system has today and the proposed grid, answers a few questions and sends it. The design system team receives it triaged as pass with concerns, recommending accept."></video>
+        <video controls muted playsinline preload="metadata" aria-label="Screen recording: a designer asks Claude for a prototype. Claude checks the design system, finds nothing for a week-hours grid, and records it as a new piece. In the prototype, the designer switches between the list the system has today and the proposed grid, answers a few questions and sends it. The design system team receives it triaged as pass with concerns, recommending accept."><source src="../videos/contribution-model.mp4" type="video/mp4"><source src="contribution-model.mp4" type="video/mp4"></video>
         <figcaption>From a designer's request to a triaged proposal. Some steps are sped up, and product names are blurred.</figcaption>
       </figure>
     </section>
@@ -278,10 +278,12 @@
 <script>
 // Hide the video section until the file exists (e.g. right after publishing, before the upload).
 (function () {
+  // Tries ../videos/ first, then this folder. Hide the section only if neither file exists.
   const v = document.querySelector('#film video');
   const hide = () => { document.getElementById('film').hidden = true; };
-  v.addEventListener('error', hide);
-  if (v.error) hide();
+  const sources = v.querySelectorAll('source');
+  sources[sources.length - 1].addEventListener('error', hide);
+  if (v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) hide();
 })();
 
 // Panel illustration: switch between what exists and the proposal.
