@@ -11,6 +11,17 @@ UX/UI designer and design engineer. I work where design systems meet code, and l
 ## What I do now
 Senior UX/UI Designer since November 2025, working remotely as a design engineer on the Design Systems team of a software company, where I've worked since November 2018 (8 years).
 
+## What I love
+UI is one of my passions. Lately I've also been really enjoying learning about AI and discovering how things work behind the scenes.
+
+## Recent projects
+- Making our design system AI-ready: a team effort to organise it so AI can read it. I helped deliver the icons and illustrations area.
+- Teaching Claude our design system: a plugin that lets 50+ designers and PMs prototype with real components, ask questions and check their work. I built the automated checks.
+- A contribution model for prototyping: when something is missing from the design system, Claude helps send a request to the team. I worked on the skills and panel UI.
+
+## Currently learning
+I'm learning Python and digging deeper into engineering and code.
+
 ## Experience
 - Senior UX/UI Designer, Design Systems team, at the same software company: November 2025 to now, remote.
 - UX/UI Designer at a software company in Lisbon: November 2018 to November 2025 (7 years).
@@ -35,7 +46,17 @@ Creating with AI makes me feel free and more creative. I like going from an idea
 My favourite way to work is side by side with engineers and designers: I learn a lot from how they think.
 
 ## Outside work
-Sewing and dancing.
+I'm a creative person and I love arts and crafts. I like trying new things, so my hobbies keep changing. I've done pottery and oil painting.
+
+I love to sew. I've made dresses, skirts and sweaters, and I wear most of what I make. Sometimes my pieces become gifts for my family.
+
+I also love to dance. Hip hop is my favourite style, and I enjoy forró, a Brazilian partner dance.
+
+## Music
+I love R&B and Brazilian music, and I listen to them every day.
+
+## Fun facts
+I've lived in Brasília, New York, Barcelona and Lisbon.
 
 ## Languages
 Portuguese and English.
