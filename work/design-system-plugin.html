@@ -205,6 +205,18 @@
   .number b { display: block; font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; font-stretch: 75%; line-height: .9; }
   .number--todo { border-style: dashed; border-color: var(--violet); color: var(--violet); box-shadow: none; background: transparent; }
 
+  /* What I built: the two checks */
+  .checks-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+  .checks-parts .station { font-size: 1rem; line-height: 1.5; }
+  @media (max-width: 760px) { .checks-parts { grid-template-columns: 1fr; } }
+
+  /* Context */
+  .section.context { margin-top: clamp(16px, 3vw, 40px); padding-top: clamp(56px, 8vw, 96px); border-top: 2px dashed var(--muted); }
+  .context-kicker { display: inline-block; margin-bottom: 16px; font-size: .9rem; font-weight: 700; padding: 2px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); }
+  .sub-h { font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 800; font-stretch: 75%; line-height: .95; margin: clamp(48px, 7vw, 80px) 0 16px; }
+  .context .map-intro .sub-h { margin-top: 0; }
+  #map { margin-top: clamp(48px, 7vw, 80px); }
+
   .closing { background: var(--violet); color: #fff; padding: clamp(64px, 9vw, 120px) var(--gutter); }
   .closing h2 { font-size: clamp(2.5rem, 7vw, 6rem); }
   .closing .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -234,14 +246,13 @@
 <main>
   <section class="hero">
     <h1>Teaching Claude our design system</h1>
-    <p class="summary">A Claude plugin, built and shipped from one GitHub repo, that lets 50+ designers and PMs prototype with real components, ask the design system questions, and check their work against its rules.</p>
+    <p class="summary">I built the automated checks in our Claude plugin. Every screen Claude builds for our 50+ designers and PMs is checked against the design system and the content rules while it's being made, and fixed until it passes, so what comes back already follows the system.</p>
     <dl class="facts">
       <div><dt>My role</dt><dd>Design engineer, design system team</dd></div>
-      <div><dt>I built</dt><dd>The automated checks</dd></div>
-      <div><dt>Used by</dt><dd>50+ designers and PMs</dd></div>
-      <div><dt>Built with</dt><dd>Claude, GitHub</dd></div>
+      <div><dt>What I built</dt><dd>The automated checks</dd></div>
+      <div><dt>Team</dt><dd>The design system team</dd></div>
       <div><dt>Year</dt><dd>2026</dd></div>
-      <div><dt>Series</dt><dd>Part 2 of 3</dd></div>
+      <div><dt>Tools</dt><dd>Claude, GitHub</dd></div>
     </dl>
   </section>
 
@@ -250,41 +261,14 @@
       <h2>The problem</h2>
       <p class="lead">Designers and PMs were starting to prototype with AI, but the AI didn't know our design system. It invented components, guessed colors and wrote copy in its own voice. Every prototype needed someone to translate it back into the system.</p>
       <p class="lead">The knowledge was there, spread across docs, Figma libraries and people's heads. AI couldn't read any of it.</p>
-    </section>
-
-    <section class="section">
-      <h2>What we built</h2>
-      <p class="lead">Building on <a href="ai-ready-design-system.html">the groundwork in Part 1</a>, we turned the design system into something Claude can read: component rules, tokens, content guidelines, icons and the decisions behind them, all kept in one GitHub repo. From that same repo we ship a plugin, a set of skills that tell Claude when to use that knowledge and how.</p>
-      <div class="jobs">
-        <div class="job job--prototype"><h3>Prototype</h3><p>Describe a screen and get a working prototype built from real components and tokens.</p></div>
-        <div class="job job--ask"><h3>Ask</h3><p>Ask which component fits, how to use it, or which icon to pick, and get the system's answer instead of a guess.</p></div>
-        <div class="job job--align"><h3>Stay aligned</h3><p>Every screen is checked against the system and content rules in the background. Claude fixes what it can and explains the rest.</p></div>
-        <div class="job job--contribute"><h3>Contribute</h3><p>When something is missing, people propose a change, and the team's decision is recorded for next time.</p></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>How it fits together</h2>
-      <p class="lead">The repo is the single source. A change merged there reaches everyone in the next plugin release, and what people learn while prototyping flows back into it.</p>
-      <figure class="loop" aria-label="Diagram: the GitHub repo holds the design system knowledge and the skills. It is released as a plugin, which runs in Claude for 50+ designers and PMs, who get prototypes, answers and checks. Proposals and decisions flow back into the repo.">
-        <div class="loop-row">
-          <div class="node node--repo"><strong>GitHub repo</strong>Design system knowledge and the skills that use it</div>
-          <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
-          <div class="node"><strong>Plugin release</strong>Versioned, so everyone gets the same rules</div>
-          <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
-          <div class="node node--claude"><strong>Claude</strong>Used by 50+ designers and PMs</div>
-          <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
-          <div class="node"><ul><li><strong>Prototypes</strong></li><li><strong>Answers</strong></li><li><strong>Checks</strong></li></ul></div>
-        </div>
-        <p class="return">Proposals and decisions flow back into the repo</p>
-      </figure>
+      <p class="lead">And knowing the rules isn't the same as following them. Without checks, the only way to know whether a screen followed the system was to ask a person or look it up in the documentation.</p>
     </section>
 
     <section class="section" id="checks">
       <div class="factory-head">
-        <h2>Checks that run in the background</h2>
+        <h2>What I built</h2>
         <div>
-          <p class="lead">I built automated checks into the plugin so that nobody prototyping or designing has to guess. Everything Claude builds is checked against the design system and the content rules while it's being made: the right components, the right tokens, copy that follows the guidelines. Nobody has to ask a person or dig through Confluence for the documentation.</p>
+          <p class="lead">Checks that run in the background. I built them into the plugin so that nobody prototyping or designing has to guess. Everything Claude builds is checked against the design system and the content rules while it's being made: the right components, the right tokens, copy that follows the guidelines. Nobody has to ask a person or dig through Confluence for the documentation.</p>
           <p class="lead">The designer doesn't even see it happen. They describe a screen, and what comes back already follows the system.</p>
         </div>
       </div>
@@ -305,16 +289,53 @@
         <div class="station station--person"><small>The designer sees</small><strong>A screen that follows the system</strong></div>
       </figure>
 
+      <div class="checks-parts">
+        <div class="station station--check"><strong>Check the screen</strong>Reads the screen as soon as it changes, and compares its components, tokens, spacing and copy with the rules.</div>
+        <div class="station"><strong>Fix what's off</strong>Replaces off-system values with the right tokens and components, with the rule behind each change, then runs the checks again until the screen passes.</div>
+      </div>
+
       <div class="factory-note">
         <p>Josef Richter calls this kind of setup <a href="https://josefrichter.design/blog/design-factories">a design factory</a>: the rules, examples and past decisions become a line where agents make the work, checks confirm it, and anything the rules don't cover turns into a new rule. That's the loop here too. Compliance stops being a review step people do by hand, and the design system team spends its time on the decisions only people can make.</p>
         <p>When a check finds something the system doesn't have yet, it doesn't block the work. It becomes a proposal for the team. That's Part 3, the contribution model.</p>
       </div>
     </section>
 
-    <section class="section" id="map">
+    <section class="section">
+      <h2>Outcome</h2>
+      <p class="lead">50+ designers and PMs prototype through Claude and get their screens checked against the same rules the design system team uses, without asking anyone or looking anything up.</p>
+      <div class="numbers">
+        <div class="number"><b>50+</b>designers and PMs whose screens are checked</div>
+      </div>
+    </section>
+
+    <section class="section context">
+      <span class="context-kicker">Context</span>
+      <h2>Part of our Claude plugin</h2>
+      <p class="lead">The plugin is the team's work. Building on <a href="ai-ready-design-system.html">the groundwork in Part 1</a>, we turned the design system into something Claude can read: component rules, tokens, content guidelines, icons and the decisions behind them, all kept in one GitHub repo. From that same repo we ship a plugin, a set of skills that tell Claude when to use that knowledge and how.</p>
+      <div class="jobs">
+        <div class="job job--prototype"><h3>Prototype</h3><p>Describe a screen and get a working prototype built from real components and tokens.</p></div>
+        <div class="job job--ask"><h3>Ask</h3><p>Ask which component fits, how to use it, or which icon to pick, and get the system's answer instead of a guess.</p></div>
+        <div class="job job--align"><h3>Stay aligned · my part</h3><p>Every screen is checked against the system and content rules in the background. Claude fixes what it can and explains the rest.</p></div>
+        <div class="job job--contribute"><h3>Contribute</h3><p>When something is missing, people propose a change, and the team's decision is recorded for next time.</p></div>
+      </div>
+      <h3 class="sub-h">How it fits together</h3>
+      <p class="lead">The repo is the single source. A change merged there reaches everyone in the next plugin release, and what people learn while prototyping flows back into it.</p>
+      <figure class="loop" aria-label="Diagram: the GitHub repo holds the design system knowledge and the skills. It is released as a plugin, which runs in Claude for 50+ designers and PMs, who get prototypes, answers and checks. Proposals and decisions flow back into the repo.">
+        <div class="loop-row">
+          <div class="node node--repo"><strong>GitHub repo</strong>Design system knowledge and the skills that use it</div>
+          <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
+          <div class="node"><strong>Plugin release</strong>Versioned, so everyone gets the same rules</div>
+          <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
+          <div class="node node--claude"><strong>Claude</strong>Used by 50+ designers and PMs</div>
+          <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="#17153A" stroke-width="2"/></svg>
+          <div class="node"><ul><li><strong>Prototypes</strong></li><li><strong>Answers</strong></li><li><strong>Checks</strong></li></ul></div>
+        </div>
+        <p class="return">Proposals and decisions flow back into the repo</p>
+      </figure>
+      <div id="map">
       <div class="map-intro">
         <div>
-          <h2>The skills map</h2>
+          <h3 class="sub-h">The skills map</h3>
           <p class="lead">Each skill reads only the parts of the design system it needs, and the sources marked ↻ rebuild themselves from every release, so the skills never read stale rules. Pick a skill to see how it works step by step, or pick a source to see which skills read it.</p>
         </div>
         <div class="legend" aria-label="Legend">
@@ -328,15 +349,6 @@
         <div class="map" id="map-table"></div>
         <aside class="panel" id="panel" aria-live="polite"></aside>
       </div>
-    </section>
-
-    <section class="section">
-      <h2>What changed</h2>
-      <p class="lead">50+ designers and PMs now prototype through Claude, ask the design system directly, and get their screens checked against the same rules the design system team uses.</p>
-      <div class="numbers">
-        <div class="number"><b>50+</b>designers and PMs using it</div>
-        <div class="number number--todo"><b>?</b>Add a number you can share, like prototypes built or questions answered</div>
-        <div class="number number--todo"><b>?</b>Add a change you saw, like fewer review rounds</div>
       </div>
     </section>
   </div>

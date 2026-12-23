@@ -143,6 +143,54 @@
   .number b { display: block; font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; font-stretch: 75%; line-height: .9; }
   .number--todo { border-style: dashed; border-color: var(--violet); color: var(--violet); box-shadow: none; background: transparent; }
 
+  /* Context */
+  .section.context { margin-top: clamp(16px, 3vw, 40px); padding-top: clamp(56px, 8vw, 96px); border-top: 2px dashed var(--muted); }
+  .context-kicker { display: inline-block; margin-bottom: 16px; font-size: .9rem; font-weight: 700; padding: 2px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); }
+  .sub-h { font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 800; font-stretch: 75%; line-height: .95; margin: clamp(48px, 7vw, 80px) 0 0; }
+  .context .steps, .context .triage-layout { margin-top: 28px; }
+  .context .sub-h + .lead { margin-top: 16px; }
+
+  /* Skills and scripts */
+  code.skill { font: 600 .85em/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 1px 8px; border: 1.5px solid var(--ink); border-radius: 6px; background: #EEEAFE; white-space: nowrap; }
+  .script { display: inline-block; font-size: .8rem; font-weight: 700; padding: 1px 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--sun); white-space: nowrap; }
+  .engine { list-style: none; margin-top: 28px; border: 2px solid var(--ink); border-radius: 20px; background: var(--paper); box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
+  .engine-row { display: grid; grid-template-columns: minmax(180px, 3fr) minmax(0, 9fr); }
+  .engine-row + .engine-row { border-top: 1px solid #E4E3EE; }
+  .engine-stage { display: flex; align-items: center; gap: 12px; padding: 18px 22px; background: var(--canvas); border-right: 1px solid #E4E3EE; }
+  .engine-stage .n { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); font-weight: 800; font-size: .9rem; }
+  .engine-stage b { line-height: 1.2; }
+  .engine-parts { display: grid; gap: 12px; padding: 18px 22px; }
+  .part-line { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .part-line > code, .part-line > .script { justify-self: start; margin-top: 2px; }
+  .part-line p { font-size: 1rem; }
+
+  /* Decision memory loop */
+  .memory { margin-top: 28px; padding: clamp(20px, 3vw, 36px); border: 2px solid var(--ink); border-radius: 20px; background-color: var(--paper); background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px); background-size: 20px 20px; }
+  .memory-row { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .memory-node { position: relative; padding: 16px 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 3px 3px 0 var(--ink); font-size: .95rem; line-height: 1.45; }
+  .memory-node small { display: grid; place-items: center; width: 26px; height: 26px; margin-bottom: 10px; border: 2px solid var(--ink); border-radius: 50%; background: var(--mint); font-weight: 800; font-size: .8rem; }
+  .memory-node strong { display: block; font-size: 1.05rem; margin-bottom: 6px; }
+  .memory-node--team { background: var(--sun); }
+  .memory-node--ask { background: var(--violet); color: #fff; }
+  .memory-node--ask code.skill { color: var(--ink); }
+  .memory-node:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 50%; transform: translateY(-50%); font-weight: 800; z-index: 1; }
+  .memory-return { margin-top: 20px; padding: 10px 16px; border: 2px dashed var(--ink); border-radius: 12px; text-align: center; font-weight: 700; background: var(--canvas); }
+  .memory-example { max-width: 70ch; margin-top: 20px; font-size: 1rem; }
+
+  @media (max-width: 960px) {
+    .memory-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .memory-node:nth-child(2)::after { content: none; }
+  }
+  @media (max-width: 760px) {
+    .engine-row { grid-template-columns: 1fr; }
+    .engine-stage { border-right: 0; border-bottom: 1px solid #E4E3EE; padding-block: 12px; }
+    .part-line { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (max-width: 560px) {
+    .memory-row { grid-template-columns: 1fr; }
+    .memory-node::after { content: none !important; }
+  }
+
   .closing { background: var(--violet); color: #fff; padding: clamp(64px, 9vw, 120px) var(--gutter); }
   .closing h2 { font-size: clamp(2.5rem, 7vw, 6rem); }
   .closing .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -167,24 +215,17 @@
 <main>
   <section class="hero">
     <h1>A contribution model for prototyping</h1>
-    <p class="summary">When a prototype needs something the design system doesn't have, Claude notices. It helps the designer turn that gap into a proposal, and the design system team receives it already triaged, with a recommendation to accept it or redirect it.</p>
+    <p class="summary">I built the skills and the panel that turn a gap in the design system into a proposal. When a prototype needs something the system doesn't have, Claude notices, builds it as something new, and helps the designer send it to the design system team with the context they need to decide.</p>
     <dl class="facts">
-      <div><dt>Done by</dt><dd>The design system team</dd></div>
-      <div><dt>I built</dt><dd>The skills and the panel UI</dd></div>
+      <div><dt>My role</dt><dd>Design engineer, design system team</dd></div>
+      <div><dt>What I built</dt><dd>The skills and the panel UI</dd></div>
+      <div><dt>Team</dt><dd>The design system team</dd></div>
       <div><dt>Year</dt><dd>2026</dd></div>
-      <div><dt>Series</dt><dd>Part 3 of 3</dd></div>
+      <div><dt>Tools</dt><dd>Claude, GitHub</dd></div>
     </dl>
   </section>
 
   <div class="wrap">
-    <section class="section" id="film">
-      <h2>See it in 40 seconds</h2>
-      <figure class="film">
-        <video controls muted playsinline preload="metadata" aria-label="Screen recording: a designer asks Claude for a prototype. Claude checks the design system, finds nothing for a week-hours grid, and records it as a new piece. In the prototype, the designer switches between the list the system has today and the proposed grid, answers a few questions and sends it. The design system team receives it triaged as pass with concerns, recommending accept."><source src="../videos/contribution-model.mp4" type="video/mp4"><source src="contribution-model.mp4" type="video/mp4"></video>
-        <figcaption>From a designer's request to a triaged proposal. Some steps are sped up, and product names are blurred.</figcaption>
-      </figure>
-    </section>
-
     <section class="section">
       <h2>The problem</h2>
       <p class="lead">With the plugin from <a href="design-system-plugin.html">Part 2</a>, people prototype with the real system. But sometimes the system doesn't have what a screen needs. Before, that gap turned into a quiet workaround: a one-off component in one prototype, invisible to the design system team until it showed up in a review, or in the product.</p>
@@ -192,18 +233,8 @@
     </section>
 
     <section class="section">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><h3>Spot the gap</h3><p>Before building, Claude checks what the design system has. When nothing fits, it says so instead of improvising.</p></li>
-        <li><h3>Record it as new</h3><p>Claude builds the new piece and records it as something the system doesn't have, so the prototype keeps working and the gap is on record.</p></li>
-        <li><h3>Compare and explain</h3><p>In the prototype, the designer switches between what the system has today and the proposal, then answers a few quick questions about why it's needed.</p></li>
-        <li><h3>Triage</h3><p>The team gets the proposal with an assessment: concerns, impact, and a recommendation to accept it or redirect to what exists.</p></li>
-      </ol>
-    </section>
-
-    <section class="section">
       <h2>What I built</h2>
-      <p class="lead">The contribution model was a team effort. My part was the skills that run it and the panel designers see inside their prototype.</p>
+      <p class="lead">Two pieces: the skills that run the contribution model inside Claude, and the panel designers see inside their prototype, where they compare the new piece with what exists and send it.</p>
       <div class="built">
         <div>
           <h3>The skills</h3>
@@ -234,8 +265,74 @@
       </div>
     </section>
 
+    <section class="section" id="film">
+      <h2>See it in 40 seconds</h2>
+      <figure class="film">
+        <video controls muted playsinline preload="metadata" aria-label="Screen recording: a designer asks Claude for a prototype. Claude checks the design system, finds nothing for a week-hours grid, and records it as a new piece. In the prototype, the designer switches between the list the system has today and the proposed grid, answers a few questions and sends it. The design system team receives it triaged as pass with concerns, recommending accept."><source src="../videos/contribution-model.mp4" type="video/mp4"><source src="contribution-model.mp4" type="video/mp4"></video>
+        <figcaption>From a designer's request to a triaged proposal. Some steps are sped up, and product names are blurred.</figcaption>
+      </figure>
+    </section>
+
     <section class="section">
-      <h2>What the team receives</h2>
+      <h2>Outcome</h2>
+      <p class="lead">Gaps stopped disappearing into prototypes. They reach the design system team as proposals with evidence attached, and each decision is recorded, so the next person who asks for something similar gets the answer straight away.</p>
+    </section>
+
+    <section class="section context">
+      <span class="context-kicker">Context</span>
+      <h2>Part of our contribution model</h2>
+      <p class="lead">The contribution model was a team effort: our skills and scripts carry a gap from the prototype to the design system team, and the team's decision back into the system. My skills and panel cover the first three steps below; the design system team owns the triage and the decision.</p>
+      <h3 class="sub-h">How it works</h3>
+      <ol class="steps">
+        <li><h3>Spot the gap</h3><p>Before building, Claude checks what the design system has. When nothing fits, it says so instead of improvising.</p></li>
+        <li><h3>Record it as new</h3><p>Claude builds the new piece and records it as something the system doesn't have, so the prototype keeps working and the gap is on record.</p></li>
+        <li><h3>Compare and explain</h3><p>In the prototype, the designer switches between what the system has today and the proposal, then answers a few quick questions about why it's needed.</p></li>
+        <li><h3>Triage</h3><p>The team gets the proposal with an assessment: concerns, impact, and a recommendation to accept it or redirect to what exists.</p></li>
+      </ol>
+      <h3 class="sub-h">The skills and scripts behind it</h3>
+      <p class="lead">Skills tell Claude what to do at each step and when. Scripts do the parts that have to be exact every time. These are the same skills as in the <a href="design-system-plugin.html#map">skills map in Part 2</a>.</p>
+      <ol class="engine">
+        <li class="engine-row">
+          <div class="engine-stage"><span class="n">1</span><b>Spot the gap</b></div>
+          <div class="engine-parts">
+            <div class="part-line"><code class="skill">explore-an-idea</code><p>Looks for the closest existing components and past decisions before building anything, and shows what can be reused and what would be new.</p></div>
+            <div class="part-line"><code class="skill">check-screen</code><p>Catches anything on a screen the system doesn't have. It doesn't block the work: the gap goes into this flow.</p></div>
+            <div class="part-line"><span class="script">Script</span><p>A guard stops direct changes to a design system component and routes them here, so nothing changes the system without a proposal.</p></div>
+          </div>
+        </li>
+        <li class="engine-row">
+          <div class="engine-stage"><span class="n">2</span><b>Record it as new</b></div>
+          <div class="engine-parts">
+            <div class="part-line"><code class="skill">explore-an-idea</code><p>Builds the new piece and marks it as a possible proposal, so the prototype keeps working and the gap is on record.</p></div>
+          </div>
+        </li>
+        <li class="engine-row">
+          <div class="engine-stage"><span class="n">3</span><b>Ask why</b></div>
+          <div class="engine-parts">
+            <div class="part-line"><code class="skill">ask-clearly</code><p>Turns what the team needs to know into short questions in plain words, with the likely answers as options to pick.</p></div>
+          </div>
+        </li>
+        <li class="engine-row">
+          <div class="engine-stage"><span class="n">4</span><b>Propose and triage</b></div>
+          <div class="engine-parts">
+            <div class="part-line"><code class="skill">propose-change</code><p>Checks whether something similar exists or was already decided, writes the proposal with the prototype as evidence, and assesses it: concerns, impact, blast radius and a recommendation.</p></div>
+          </div>
+        </li>
+        <li class="engine-row">
+          <div class="engine-stage"><span class="n">5</span><b>Send to the team</b></div>
+          <div class="engine-parts">
+            <div class="part-line"><code class="skill">send-to-team</code><p>Summarizes the change in plain words, packages it with the prototype and the rules it touches, and opens a review for the team on GitHub.</p></div>
+          </div>
+        </li>
+        <li class="engine-row">
+          <div class="engine-stage"><span class="n">6</span><b>Remember the decision</b></div>
+          <div class="engine-parts">
+            <div class="part-line"><code class="skill">record-decision</code><p>Writes the team's decision in the decision log, linked to the components it affects.</p></div>
+            <div class="part-line"><span class="script">Script</span><p>Validates every decision entry before it's saved, so the log stays something Claude can read and trust.</p></div>
+          </div>
+        </li>
+      </ol>
+      <h3 class="sub-h">What the team receives</h3>
       <p class="lead">Every proposal arrives assessed, so the team starts from a recommendation instead of a blank page. They still make the call.</p>
       <div class="triage-layout">
         <div class="triage" role="group" aria-label="Example of a triaged proposal">
@@ -249,18 +346,22 @@
         </div>
         <div class="paths">
           <div class="path path--accept"><h3>Accept</h3><p>The piece becomes part of the design system, and the decision is recorded so the next prototype can use it.</p></div>
-          <div class="path path--redirect"><h3>Redirect</h3><p>The designer is pointed to what already exists, with the reason, and the prototype switches back.</p></div>
+          <div class="path path--redirect"><h3>Redirect</h3><p>The designer is pointed to what already exists, with the reason, and the prototype switches back. The decision is recorded too.</p></div>
         </div>
       </div>
-    </section>
 
-    <section class="section">
-      <h2>What changed</h2>
-      <p class="lead">Gaps stopped disappearing into prototypes. They reach the design system team as proposals with evidence attached, and each decision teaches the system something for next time.</p>
-      <div class="numbers">
-        <div class="number number--todo"><b>?</b>Add a number you can share, like proposals received</div>
-        <div class="number number--todo"><b>?</b>Add a change you saw, like time to a decision</div>
-      </div>
+      <h3 class="sub-h">After the decision, the system remembers</h3>
+      <p class="lead">A decision isn't the end of a proposal. Whether the team accepts it or redirects it, the decision goes into the decision log and ships to everyone in the next plugin release. The next person who asks for something similar gets the answer straight away, without a new proposal or a wait for the team.</p>
+      <figure class="memory" aria-label="Diagram: the team decides, record-decision writes the decision to the decision log, the next plugin release ships it to everyone, and when someone asks something similar, the skills read the decision log and answer from it. The next proposal starts from what the team already decided.">
+        <ol class="memory-row">
+          <li class="memory-node memory-node--team"><small>1</small><strong>The team decides</strong>Accept or redirect, with the reason.</li>
+          <li class="memory-node"><small>2</small><strong><code class="skill">record-decision</code></strong>Writes it to the decision log, linked to the components it affects. A script validates the entry.</li>
+          <li class="memory-node"><small>3</small><strong>Next plugin release</strong>Everyone's Claude reads the same decision log.</li>
+          <li class="memory-node memory-node--ask"><small>4</small><strong>Someone asks something similar</strong><code class="skill">explore-an-idea</code>, <code class="skill">how-to-use</code> and <code class="skill">propose-change</code> check the decision log first, and answer from it.</li>
+        </ol>
+        <p class="memory-return">↺ The next prototype starts from what the team already decided</p>
+      </figure>
+      <p class="memory-example"><b>For example:</b> if the team accepts the week grid, the next prototype that needs allowed hours gets the grid straight away. If they redirect it, the next person is pointed to the list, with the team's reason, before they build anything.</p>
     </section>
   </div>
 
