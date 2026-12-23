@@ -45,25 +45,32 @@
   .nav a { pointer-events: auto; }
 
   .hero {
-    padding: clamp(120px, 18vh, 180px) var(--gutter) clamp(40px, 6vw, 72px);
+    padding: clamp(120px, 18vh, 180px) var(--gutter) clamp(64px, 9vw, 120px);
     background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px); background-size: 24px 24px;
   }
-  .hero h1 { font-size: clamp(3.5rem, 10.5vw, 10rem); font-weight: 800; font-stretch: 75%; line-height: .82; letter-spacing: -.01em; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 600px); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .hero h1 { font-size: clamp(3.5rem, 7.5vw, 8rem); font-weight: 800; font-stretch: 75%; line-height: .82; letter-spacing: -.01em; }
+  .wave { display: inline-block; font-size: .78em; vertical-align: .05em; transform-origin: 70% 75%; animation: wave 1.6s ease-in-out .4s 2; }
+  @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+  @media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero h1 { font-size: clamp(3.5rem, 10.5vw, 10rem); }
+  }
   .hero .summary { max-width: 52ch; margin-top: clamp(24px, 4vw, 40px); font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.4; font-weight: 500; }
   .hero .summary + .summary { margin-top: .8em; }
 
   /* Chat */
-  .chat-wrap { padding: 0 var(--gutter) clamp(64px, 9vw, 120px); }
   .chat {
-    max-width: 860px; background: var(--paper); border: 3px solid var(--ink); border-radius: 22px;
+    background: var(--paper); border: 3px solid var(--ink); border-radius: 22px;
     box-shadow: 8px 8px 0 var(--ink); overflow: hidden;
   }
   .chat-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding: 18px 22px; border-bottom: 2px solid var(--ink); background: var(--sun); }
+    padding: 22px 22px 6px; }
   .chat-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; font-stretch: 75%; line-height: .9; }
-  .chat-head .note { font-size: .95rem; max-width: 40ch; }
+  .chat-head .note { font-size: .95rem; max-width: 40ch; color: var(--muted); }
   .log { padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 220px; max-height: 60vh; overflow-y: auto; }
-  .msg { overflow-wrap: anywhere; max-width: 85%; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 18px; line-height: 1.5; }
+  .msg { overflow-wrap: anywhere; max-width: 85%; padding: 12px 16px; border-radius: 18px; line-height: 1.5; }
   .msg p + p, .msg p + ul, .msg ul + p { margin-top: .6em; }
   .msg ul { padding-left: 1.2em; }
   @media (max-width: 600px) { .msg { max-width: 100%; } .log { padding: 16px; } }
@@ -76,13 +83,17 @@
   @media (prefers-reduced-motion: reduce) { .msg.thinking::after { animation: none; } }
   .suggest[hidden] { display: none; }
   .suggest { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 22px 18px; }
-  .suggest .pill { font-weight: 500; font-size: .95rem; white-space: normal; text-align: left; }
-  .ask { display: flex; gap: 10px; padding: 16px 22px 22px; border-top: 2px solid var(--ink); }
+  .suggest .pill { font-weight: 500; font-size: .95rem; white-space: normal; text-align: left;
+    border: 0; box-shadow: none; background: var(--canvas); }
+  .suggest .pill:hover { background: var(--sun); }
+  .suggest .pill:active { transform: none; }
+  .ask { display: flex; gap: 10px; padding: 8px 22px 18px; }
   .ask label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .ask input { flex: 1; min-width: 0; font: 500 1.05rem/1.4 var(--font); color: var(--ink); padding: .65em 1em;
-    border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); }
+    border: 2px solid transparent; border-radius: 999px; background: var(--canvas); }
+  .ask input:focus { outline: none; border-color: var(--violet); background: var(--paper); }
   .ask input::placeholder { color: var(--muted); }
-  .ask .pill { background: var(--violet); color: #fff; padding: .55em 1.3em; }
+  .ask .pill { background: var(--violet); color: #fff; padding: .55em 1.3em; border-color: var(--violet); box-shadow: none; }
   .ask .pill:hover { background: var(--ink); }
   .fine { padding: 0 22px 20px; font-size: .85rem; color: var(--muted); }
 
@@ -101,13 +112,12 @@
 
 <main>
   <section class="hero">
-    <h1>Hi, I'm Carolina</h1>
+    <div class="intro">
+    <h1>Hi, I'm Carolina <span class="wave" aria-hidden="true">👋</span></h1>
     <p class="summary">I'm a UX/UI designer and design engineer. I work where design systems meet code.</p>
     <p class="summary">Most of my recent work is about AI: writing the skills and guidelines that help agents and prototyping tools design like someone on the team, not like a stranger to the product.</p>
-  </section>
-
-  <section class="chat-wrap" aria-labelledby="chat-title">
-    <div class="chat" id="chat" data-endpoint="https://about-chat.carol-techima.workers.dev/chat">
+    </div>
+    <div class="chat" id="chat" role="region" aria-labelledby="chat-title" data-endpoint="https://about-chat.carol-techima.workers.dev/chat">
       <div class="chat-head">
         <h2 id="chat-title">Ask me anything</h2>
         <p class="note">An assistant answers from what I've written about myself and my work. If it doesn't know, it says so.</p>
