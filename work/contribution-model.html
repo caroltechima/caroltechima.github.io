@@ -64,6 +64,10 @@
   .facts dd { font-weight: 600; }
 
   /* Video */
+  .outcome-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .outcome-split .film { margin-top: 0; }
+  @media (max-width: 860px) { .outcome-split { grid-template-columns: 1fr; } }
+
   .film { display: grid; gap: 14px; margin-top: 32px; }
   .film video { width: 100%; aspect-ratio: 16 / 9; display: block; border: 2px solid var(--ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); background: var(--ink); }
   .film figcaption { font-size: 1rem; max-width: 70ch; }
@@ -311,17 +315,17 @@
       </div>
     </section>
 
-    <section class="section" id="film">
-      <h2>See it in 40 seconds</h2>
-      <figure class="film">
-        <video controls muted playsinline preload="metadata" aria-label="Screen recording: a designer asks Claude for a prototype. Claude checks the design system, finds nothing for a week-hours grid, and records it as a new piece. In the prototype, the designer switches between the list the system has today and the proposed grid, answers a few questions and sends it. The design system team receives it triaged as pass with concerns, recommending accept."><source src="../videos/contribution-model.mp4" type="video/mp4"></video>
-        <figcaption>From a designer's request to a triaged proposal. Some steps are sped up, and product and account names are changed.</figcaption>
-      </figure>
-    </section>
-
     <section class="section">
-      <h2>Outcome</h2>
-      <p class="lead">Gaps stopped disappearing into prototypes. They reach the design system team as proposals with evidence attached, and each decision is recorded, so the next person who asks for something similar gets the answer straight away.</p>
+      <div class="outcome-split" id="film">
+        <div>
+        <h2>Outcome</h2>
+        <p class="lead">Gaps stopped disappearing into prototypes. They reach the design system team as proposals with evidence attached, and each decision is recorded, so the next person who asks for something similar gets the answer straight away.</p>
+        </div>
+        <figure class="film">
+          <video controls muted playsinline preload="metadata" aria-label="Screen recording: a designer asks Claude for a prototype. Claude checks the design system, finds nothing for a week-hours grid, and records it as a new piece. In the prototype, the designer switches between the list the system has today and the proposed grid, answers a few questions and sends it. The design system team receives it triaged as pass with concerns, recommending accept."><source src="../videos/contribution-model.mp4" type="video/mp4"></video>
+          <figcaption>From a designer's request to a triaged proposal. Some steps are sped up, and product and account names are changed.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="section context">
