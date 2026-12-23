@@ -299,6 +299,87 @@
   .built-card--shot { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .built-card--shot img { width: 100%; height: auto; display: block; border: 2px solid var(--ink); border-radius: 12px; }
 
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Mini Observatory UIs inside the "What I helped build" cards */
+  .obs { --o-line: #E3E3E9; --o-soft: #F4F4F7; --o-text: #1D1D24; --o-muted: #6B6B78; --o-ink: var(--o-text);
+    margin-top: 18px; padding: 14px; border: 1.5px solid var(--o-line); border-radius: 12px; background: #fff;
+    font: 500 13px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--o-text); }
+  .obs * { box-sizing: border-box; }
+  .obs button { font: inherit; color: inherit; cursor: pointer; }
+  .obs svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .o-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .o-head b { font-weight: 650; font-size: 13.5px; }
+  .o-head span { color: var(--o-muted); font-size: 12px; }
+  .o-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .o-chip { padding: 4px 10px; border: 1px solid var(--o-line); border-radius: 999px; background: #fff; font-size: 12px; }
+  .o-chip:hover { border-color: #B9B9C4; }
+  .o-chip[aria-pressed="true"] { background: var(--o-text); border-color: var(--o-text); color: #fff; }
+  .o-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+  .o-tile { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 8px; border: 1px solid var(--o-line); border-radius: 10px; background: #fff; font-size: 11px; color: var(--o-muted); }
+  .o-tile svg { width: 24px; height: 24px; color: var(--o-text); }
+  .o-tile[hidden] { display: none; }
+  .o-empty { color: var(--o-muted); font-size: 12px; padding: 8px 2px; }
+  /* details */
+  .o-detail { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: start; }
+  .o-preview { display: grid; place-items: center; height: 112px; border-radius: 10px; background: var(--o-soft); }
+  .o-sizes { display: flex; gap: 4px; margin-top: 6px; }
+  .o-sizes button { flex: 1; padding: 2px 0; border: 1px solid var(--o-line); border-radius: 6px; background: #fff; font-size: 11px; }
+  .o-sizes button[aria-pressed="true"] { background: var(--o-text); color: #fff; border-color: var(--o-text); }
+  .o-name { font: 650 14px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; margin-bottom: 8px; }
+  .o-meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12px; }
+  .o-meta dt { color: var(--o-muted); }
+  .o-pill { display: inline-block; padding: 0 7px; margin: 0 3px 3px 0; border-radius: 5px; background: var(--o-soft); font-size: 11.5px; }
+  .o-pill--mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+  .o-similar { display: flex; gap: 6px; }
+  .o-similar button { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--o-line); border-radius: 8px; background: #fff; }
+  .o-similar button:hover { border-color: #B9B9C4; }
+  .o-similar svg { width: 18px; height: 18px; }
+  /* alias search */
+  .o-search { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1.5px solid var(--o-line); border-radius: 9px; background: #fff; margin-bottom: 8px; }
+  .o-search:focus-within { border-color: #F59E0B; }
+  .o-search svg { width: 16px; height: 16px; color: var(--o-muted); flex: none; }
+  .o-search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 13px; color: var(--o-text); background: transparent; }
+  .o-results { list-style: none; display: grid; gap: 6px; margin-top: 4px; }
+  .o-result { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--o-line); border-radius: 10px; }
+  .o-result svg { width: 22px; height: 22px; justify-self: center; }
+  .o-result b { font: 650 13px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .o-result small { display: block; color: var(--o-muted); font-size: 11.5px; }
+  .o-result mark { background: #FFE7A3; color: inherit; border-radius: 3px; padding: 0 2px; }
+  .o-cat { font-size: 11px; color: var(--o-muted); border: 1px solid var(--o-line); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  /* recolor */
+  .o-stage { padding: 14px; border-radius: 10px; background: var(--o-soft); transition: background-color .2s; }
+  .o-stage.is-dark { background: #17171C; }
+  .o-row { display: flex; justify-content: space-between; gap: 6px; }
+  .o-row svg { width: 26px; height: 26px; transition: color .2s; }
+  .o-tokens { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .o-token { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 5px; border: 1px solid var(--o-line); border-radius: 999px; background: #fff; font-size: 12px; }
+  .o-token i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+  .o-token[aria-pressed="true"] { border-color: var(--o-text); box-shadow: inset 0 0 0 1px var(--o-text); }
+  .o-export { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 10px; border-top: 1px solid var(--o-line); font-size: 12px; }
+  .o-export .o-file { margin-left: auto; font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--o-muted); }
+  .o-seg { display: inline-flex; border: 1px solid var(--o-line); border-radius: 7px; overflow: hidden; }
+  .o-seg button { padding: 3px 8px; border: 0; background: #fff; font-size: 11.5px; }
+  .o-seg button + button { border-left: 1px solid var(--o-line); }
+  .o-seg button[aria-pressed="true"] { background: var(--o-text); color: #fff; }
+  /* chat */
+  .o-chat { display: grid; gap: 8px; min-height: 178px; align-content: start; }
+  .o-msg { max-width: 88%; padding: 8px 11px; border-radius: 12px; font-size: 12.5px; animation: o-in .25s ease-out; }
+  .o-msg--me { justify-self: end; background: #F97316; color: #fff; border-bottom-right-radius: 4px; }
+  .o-msg--agent { justify-self: start; background: var(--o-soft); border-bottom-left-radius: 4px; }
+  .o-msg--agent svg { width: 20px; height: 20px; display: inline-block; vertical-align: -5px; margin-right: 6px; }
+  .o-req { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin-top: 6px; font-size: 12px; }
+  .o-req dt { color: var(--o-muted); }
+  .o-status { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; animation: o-in .25s ease-out; }
+  .o-status i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #16A34A; color: #fff; font-style: normal; font-size: 11px; }
+  .o-compose { display: flex; gap: 8px; margin-top: 10px; padding: 6px 6px 6px 12px; border: 1px solid var(--o-line); border-radius: 10px; align-items: center; }
+  .o-compose span { flex: 1; color: var(--o-muted); font-size: 12.5px; }
+  .o-send { padding: 6px 12px; border: 0; border-radius: 7px; background: var(--o-text); color: #fff !important; font-size: 12px; font-weight: 600; }
+  .o-send:disabled { opacity: .5; cursor: default; }
+  @keyframes o-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .o-msg, .o-status { animation: none; } .o-stage, .o-row svg { transition: none; } }
+  @media (max-width: 480px) { .o-detail { grid-template-columns: 1fr; } }
+
   /* Context */
   .section.context { margin-top: clamp(16px, 3vw, 40px); padding-top: clamp(56px, 8vw, 96px); border-top: 2px dashed var(--muted); }
   .context-kicker { display: inline-block; margin-bottom: 16px; font-size: .9rem; font-weight: 700; padding: 2px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); }
@@ -415,12 +496,12 @@
       <h2>What I helped build</h2>
       <p class="lead">The icons and illustrations area of the Fusion Observatory, the site where our whole design system lives. Five pieces, each one used by people and by the agents that design with the system.</p>
       <ol class="built-grid">
-        <li class="built-card"><h3>A catalogue of every icon and illustration</h3><p>The whole library in one place, filtered by product and type, so each team sees what its product can use.</p></li>
-        <li class="built-card"><h3>Icon details</h3><p>A page for every icon: sizes, export formats, its products and tags, the other names people use for it, and icons with a similar meaning.</p></li>
+        <li class="built-card"><h3>A catalogue of every icon and illustration</h3><p>The whole library in one place, filtered by product and type, so each team sees what its product can use.</p><div class="obs" data-mini="catalogue"></div></li>
+        <li class="built-card"><h3>Icon details</h3><p>A page for every icon: sizes, export formats, its products and tags, the other names people use for it, and icons with a similar meaning.</p><div class="obs" data-mini="details"></div></li>
         <li class="built-card built-card--wide"><div><h3>An alias map and a categories map</h3><p>So an icon can be found by any word people use for it. Every icon has a name, its other names, a category and the products it belongs to, and people and agents search by meaning.</p></div>
-          <div class="sample sample--on" aria-hidden="true"><b>archive</b><br><span class="k">Also found as:</span> <span class="tag">put away</span><span class="tag">store</span><span class="tag">box</span><br><span class="k">Category:</span> Actions<br><span class="k">Product:</span> Shared by all products<br><span class="k illus-tag">Illustrative example</span></div></li>
-        <li class="built-card"><h3>Recolor and export</h3><p>Each team picks a color token and the whole set follows, in light and dark. From any icon they export SVG, PNG or ICO in the sizes they need, already recolored, or copy the SVG.</p></li>
-        <li class="built-card"><h3>Adding an icon through the chat</h3><p>Anyone can ask for a missing icon. The agent finds out it's missing, grabs it from Phosphor directly, prepares the request with them, and the design system team receives a pull request with the requester's name on it.</p></li>
+          <div class="obs" data-mini="alias"></div></li>
+        <li class="built-card"><h3>Recolor and export</h3><p>Each team picks a color token and the whole set follows, in light and dark. From any icon they export SVG, PNG or ICO in the sizes they need, already recolored, or copy the SVG.</p><div class="obs" data-mini="recolor"></div></li>
+        <li class="built-card"><h3>Adding an icon through the chat</h3><p>Anyone can ask for a missing icon. The agent finds out it's missing, grabs it from Phosphor directly, prepares the request with them, and the design system team receives a pull request with the requester's name on it.</p><div class="obs" data-mini="chat"></div></li>
         <li class="built-card built-card--wide built-card--shot"><div><h3>One icon per meaning</h3><p>Many icons were different drawings of the same idea. We kept one icon for each meaning and deprecated the rest. Search "trash" and you get <b>trash</b>; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are marked Deprecated, and stay hidden unless you tick Show deprecated.</p></div>
           <img src="../images/icons-deprecated-trash.webp" width="2000" height="913" loading="lazy" alt="The icon catalogue searched for trash, with Show deprecated ticked: 5 results. The trash icon is current; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are each marked Deprecated."></li>
       </ol>
@@ -556,6 +637,152 @@
     streams.classList.toggle('is-after', on);
     note.textContent = on ? 'Showing: made for people and AI' : 'Showing: made for people';
   });
+})();
+</script>
+<script>
+// Mini Observatory UIs: catalogue, icon details, alias search, recolor and export, add an icon through the chat.
+(function () {
+  const P = {
+    archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+    calendar: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+    bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+    video: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+    comment: '<path d="M4 5h16v11H9l-5 4z"/>',
+    pin: '<path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+    download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    bread: '<path d="M6 11a4 4 0 0 1 1-8h10a4 4 0 0 1 1 8v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M10 11v2M14 11v2"/>',
+    search2: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>'
+  };
+  const svg = (k, size = 24) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">${P[k]}</svg>`;
+  const ICONS = [
+    { n: 'archive', cat: 'Actions', products: ['Unified Console', 'IDE', 'Classic'], aliases: ['put away', 'store', 'box'], tags: ['storage', 'file'], similar: ['download', 'trash'] },
+    { n: 'trash', cat: 'Actions', products: ['Unified Console', 'IDE', 'Classic'], aliases: ['delete', 'bin', 'remove'], tags: ['destructive'], similar: ['archive'] },
+    { n: 'search', cat: 'Navigation', products: ['Unified Console', 'IDE'], aliases: ['find', 'magnifier', 'look up'], tags: ['input'], similar: ['pin'] },
+    { n: 'calendar', cat: 'Objects', products: ['Unified Console'], aliases: ['date', 'schedule'], tags: ['time'], similar: ['bell'] },
+    { n: 'bell', cat: 'Status', products: ['IDE', 'Classic'], aliases: ['notification', 'alert'], tags: ['status'], similar: ['comment', 'calendar'] },
+    { n: 'video', cat: 'Media', products: ['Classic'], aliases: ['play', 'movie'], tags: ['media'], similar: ['download'] },
+    { n: 'comment', cat: 'Communication', products: ['IDE'], aliases: ['message', 'tooltip', 'chat'], tags: ['feedback'], similar: ['bell'] },
+    { n: 'pin', cat: 'Navigation', products: ['Unified Console', 'Classic'], aliases: ['location', 'marker', 'map'], tags: ['place'], similar: ['search', 'tag'] },
+    { n: 'tag', cat: 'Objects', products: ['IDE', 'Classic'], aliases: ['label', 'badge'], tags: ['metadata'], similar: ['pin'] },
+    { n: 'download', cat: 'Actions', products: ['Unified Console', 'IDE', 'Classic'], aliases: ['export', 'save'], tags: ['file'], similar: ['archive', 'video'] }
+  ];
+  const byName = Object.fromEntries(ICONS.map(i => [i.n, i]));
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pressGroup = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+
+  const minis = {
+    catalogue(el) {
+      const products = ['All products', 'Unified Console', 'IDE', 'Classic'];
+      el.innerHTML = `<div class="o-head"><b>Icons and illustrations</b><span class="o-count" aria-live="polite"></span></div>
+        <div class="o-chips" role="group" aria-label="Filter by product">${products.map((p, i) => `<button type="button" class="o-chip" aria-pressed="${i === 0}">${p}</button>`).join('')}</div>
+        <div class="o-grid">${ICONS.slice(0, 8).map(i => `<div class="o-tile" data-p="${i.products.join('|')}">${svg(i.n)}${i.n}</div>`).join('')}</div>`;
+      const chips = [...el.querySelectorAll('.o-chip')], tiles = [...el.querySelectorAll('.o-tile')], count = el.querySelector('.o-count');
+      const apply = p => { let n = 0; tiles.forEach(t => { const show = p === 'All products' || t.dataset.p.split('|').includes(p); t.hidden = !show; n += show; }); count.textContent = `${n} icons`; };
+      chips.forEach(c => c.addEventListener('click', () => { pressGroup(chips, c); apply(c.textContent); }));
+      apply('All products');
+    },
+
+    details(el) {
+      let size = 32;
+      const show = name => {
+        const i = byName[name];
+        el.innerHTML = `<div class="o-detail">
+          <div><div class="o-preview">${svg(i.n, size)}</div>
+            <div class="o-sizes" role="group" aria-label="Preview size">${[16, 24, 32, 48].map(s => `<button type="button" aria-pressed="${s === size}">${s}</button>`).join('')}</div></div>
+          <div><div class="o-name">${i.n}</div>
+            <dl class="o-meta">
+              <dt>Products</dt><dd>${i.products.map(p => `<span class="o-pill">${p}</span>`).join('')}</dd>
+              <dt>Also found as</dt><dd>${i.aliases.map(a => `<span class="o-pill">${a}</span>`).join('')}</dd>
+              <dt>Formats</dt><dd><span class="o-pill o-pill--mono">.svg</span><span class="o-pill o-pill--mono">.png</span><span class="o-pill o-pill--mono">.ico</span></dd>
+              <dt>Similar</dt><dd class="o-similar">${i.similar.map(s => `<button type="button" title="${s}" aria-label="Open ${s}">${svg(s, 18)}</button>`).join('')}</dd>
+            </dl></div></div>`;
+        el.querySelectorAll('.o-sizes button').forEach(b => b.addEventListener('click', () => { size = +b.textContent; show(name); el.querySelector(`.o-sizes button[aria-pressed="true"]`).focus(); }));
+        el.querySelectorAll('.o-similar button').forEach(b => b.addEventListener('click', () => { show(b.title); el.querySelector('.o-similar button')?.focus(); }));
+      };
+      show('trash');
+    },
+
+    alias(el) {
+      const tries = ['put away', 'bin', 'magnifier', 'date', 'bread'];
+      el.innerHTML = `<div class="o-head"><b>Search by any word</b><span>Name, alias or category</span></div>
+        <label class="o-search">${svg('search2', 16)}<span class="sr-only">Search icons</span><input type="search" value="put away" autocomplete="off" spellcheck="false"></label>
+        <div class="o-chips" role="group" aria-label="Try a word">${tries.map(t => `<button type="button" class="o-chip">${t}</button>`).join('')}</div>
+        <ul class="o-results" aria-live="polite"></ul>`;
+      const input = el.querySelector('input'), list = el.querySelector('.o-results');
+      const mark = (s, q) => { const i = s.toLowerCase().indexOf(q); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length)); };
+      const run = () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { list.innerHTML = '<li class="o-empty">Type a word people would use.</li>'; return; }
+        const hits = [];
+        for (const i of ICONS) {
+          if (i.n.includes(q)) hits.push([i, 'name', i.n]);
+          else { const a = i.aliases.find(x => x.includes(q)); if (a) hits.push([i, 'alias', a]); else if (i.cat.toLowerCase().includes(q)) hits.push([i, 'category', i.cat]); }
+        }
+        list.innerHTML = hits.length ? hits.slice(0, 3).map(([i, why, w]) => `<li class="o-result">${svg(i.n, 22)}<div><b>${mark(i.n, q)}</b><small>${why === 'name' ? 'Matched its name' : `Matched ${why}: ${mark(w, q)}`}</small></div><span class="o-cat">${i.cat}</span></li>`).join('')
+          : `<li class="o-empty">No icon for “${esc(input.value.trim())}” yet. Ask for it in the chat, and it's added for everyone.</li>`;
+      };
+      input.addEventListener('input', run);
+      el.querySelectorAll('.o-chip').forEach(c => c.addEventListener('click', () => { input.value = c.textContent; run(); }));
+      run();
+    },
+
+    recolor(el) {
+      const T = [['Neutral', '#2B2B33', '#E8E8EE'], ['Primary', '#5B3DF5', '#A99BFF'], ['Success', '#1F9D6B', '#4FD69C'], ['Warning', '#C27C0E', '#F2B544'], ['Error', '#D93A2B', '#FF7A6B']];
+      let tok = T[4], dark = false, fmt = 'svg', px = 24;
+      el.innerHTML = `<div class="o-head"><b>Recolor</b><span class="o-seg" role="group" aria-label="Theme"><button type="button" aria-pressed="true">Light</button><button type="button" aria-pressed="false">Dark</button></span></div>
+        <div class="o-stage"><div class="o-row">${['archive', 'trash', 'bell', 'tag', 'pin', 'download'].map(n => svg(n, 26)).join('')}</div></div>
+        <div class="o-tokens" role="group" aria-label="Color token">${T.map(t => `<button type="button" class="o-token" style="--c:${t[1]}" aria-pressed="${t === tok}"><i></i>${t[0]}</button>`).join('')}</div>
+        <div class="o-export"><span>Export</span>
+          <span class="o-seg" role="group" aria-label="Format">${['svg', 'png', 'ico'].map(f => `<button type="button" aria-pressed="${f === fmt}">.${f}</button>`).join('')}</span>
+          <span class="o-seg" role="group" aria-label="Size">${[16, 24, 32].map(s => `<button type="button" aria-pressed="${s === px}">${s}</button>`).join('')}</span>
+          <span class="o-file" aria-live="polite"></span></div>`;
+      const stage = el.querySelector('.o-stage'), row = el.querySelector('.o-row'), file = el.querySelector('.o-file');
+      const paint = () => {
+        stage.classList.toggle('is-dark', dark);
+        row.style.color = dark ? tok[2] : tok[1];
+        file.textContent = `trash-${tok[0].toLowerCase()}-${dark ? 'dark' : 'light'}-${px}.${fmt}`;
+      };
+      const groups = el.querySelectorAll('.o-seg');
+      const theme = [...groups[0].children], fmts = [...groups[1].children], sizes = [...groups[2].children];
+      theme.forEach(b => b.addEventListener('click', () => { pressGroup(theme, b); dark = b.textContent === 'Dark'; paint(); }));
+      fmts.forEach(b => b.addEventListener('click', () => { pressGroup(fmts, b); fmt = b.textContent.slice(1); paint(); }));
+      sizes.forEach(b => b.addEventListener('click', () => { pressGroup(sizes, b); px = +b.textContent; paint(); }));
+      const toks = [...el.querySelectorAll('.o-token')];
+      toks.forEach((b, i) => b.addEventListener('click', () => { pressGroup(toks, b); tok = T[i]; paint(); }));
+      paint();
+    },
+
+    chat(el) {
+      el.innerHTML = `<div class="o-head"><b>Observatory chat</b><span>New chat</span></div>
+        <div class="o-chat" aria-live="polite"></div>
+        <div class="o-compose"><span>I need a bread icon</span><button type="button" class="o-send">Send</button></div>`;
+      const box = el.querySelector('.o-chat'), send = el.querySelector('.o-send'), draft = el.querySelector('.o-compose span');
+      const steps = [
+        () => `<div class="o-msg o-msg--me">I need a bread icon</div>`,
+        () => `<div class="o-msg o-msg--agent">${svg('search2', 20)}Fusion has no bread icon yet. I found <b>bread</b> on Phosphor and can request it.</div>`,
+        () => `<div class="o-msg o-msg--agent">${svg('bread', 20)}<b>Request</b><dl class="o-req"><dt>Name</dt><dd>bread</dd><dt>Products</dt><dd>Unified Console</dd><dt>Color</dt><dd>Follows the theme</dd><dt>Search terms</dt><dd>bread, bakery, loaf</dd></dl></div>`,
+        () => `<div class="o-status"><i>✓</i>Pull request opened, with your name on it</div>`,
+        () => `<div class="o-status"><i>✓</i>Approved: a new icons package is released</div>`
+      ];
+      let timer = null;
+      const play = () => {
+        clearTimeout(timer); box.innerHTML = ''; send.disabled = true; draft.textContent = '';
+        let k = 0;
+        const next = () => {
+          box.insertAdjacentHTML('beforeend', steps[k]()); k++;
+          if (k < steps.length) timer = setTimeout(next, reduce ? 0 : 900);
+          else { send.disabled = false; send.textContent = 'Replay'; draft.textContent = 'I need a bread icon'; }
+        };
+        next();
+      };
+      send.addEventListener('click', play);
+    }
+  };
+  document.querySelectorAll('.obs[data-mini]').forEach(el => minis[el.dataset.mini]?.(el));
 })();
 </script>
 </body>

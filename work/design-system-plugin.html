@@ -90,7 +90,8 @@
   }
 
   /* Background checks */
-  .factory-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+  .factory-head { display: block; }
+  .factory-head .lead { max-width: 60ch; }
   .factory {
     display: grid; grid-template-columns: 1fr auto 3.4fr auto 1fr; align-items: center; gap: 12px;
     margin-top: 40px; padding: clamp(20px, 3vw, 36px);
@@ -310,7 +311,7 @@
 
     <section class="section context">
       <span class="context-kicker">Context</span>
-      <h2>Part of our Claude plugin</h2>
+      <h2>Our Design System Plugin</h2>
       <p class="lead">The plugin is the team's work. Building on <a href="ai-ready-design-system.html">the groundwork in Part 1</a>, we turned the design system into something Claude can read: component rules, tokens, content guidelines, icons and the decisions behind them, all kept in one GitHub repo. From that same repo we ship a plugin, a set of skills that tell Claude when to use that knowledge and how.</p>
       <div class="jobs">
         <div class="job job--prototype"><h3>Prototype</h3><p>Describe a screen and get a working prototype built from real components and tokens.</p></div>
