@@ -1,0 +1,7 @@
+# Private: real-name rules, raw-recording edit lists, renders
+.private/
+# Local builds
+tools/*/bin/
+# Local preview config
+.claude/launch.json
+.DS_Store

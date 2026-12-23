@@ -1,0 +1,163 @@
+{
+ "fps": 30,
+ "sources": {
+  "a": "/path/to/Screen Recording.mov"
+ },
+ "rules": [
+  {
+   "find": "Northwind\\s*Studio",
+   "replace": "Cloud Studio"
+  },
+  {
+   "find": "Northwind\\s*Po\\w*",
+   "replace": "Cloud Portal"
+  },
+  {
+   "find": "Project\\s*Falcon",
+   "replace": "Atlas"
+  },
+  {
+   "find": "[a-z]+\\.[a-z]+@northwind\\.com",
+   "replace": "alex.doe@example.com"
+  },
+  {
+   "find": "\\bNW1\\b",
+   "replace": "Classic",
+   "measureAs": "NW1"
+  },
+  {
+   "find": "northwind\\w*",
+   "replace": "acme",
+   "caseInsensitive": true,
+   "logo": true
+  },
+  {
+   "find": "Northwind",
+   "replace": "Acme"
+  }
+ ],
+ "dupFrames": [],
+ "segments": [
+  {
+   "type": "clip",
+   "src": "a",
+   "in": 1.0,
+   "out": 6.0,
+   "speed": 1.0,
+   "caption": {
+    "n": 1,
+    "text": "Open the catalogue"
+   },
+   "camera": [
+    {
+     "t": 0.0,
+     "rect": [
+      0,
+      0,
+      2880
+     ]
+    },
+    {
+     "t": 3.0,
+     "rect": [
+      700,
+      400,
+      1600
+     ]
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "a",
+   "in": 9.0,
+   "out": 21.0,
+   "speed": 2.0,
+   "badge": "2× faster",
+   "caption": {
+    "n": 2,
+    "text": "Filter by product"
+   },
+   "camera": [
+    {
+     "t": 0.0,
+     "rect": [
+      900,
+      250,
+      1500
+     ]
+    }
+   ],
+   "highlights": [
+    {
+     "from": 0.5,
+     "to": 3.0,
+     "rect": [
+      1150,
+      880,
+      1270,
+      80
+     ],
+     "dim": true
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "dur": 4.0,
+   "caption": {
+    "n": 3,
+    "text": "Before and after"
+   },
+   "left": {
+    "src": "a",
+    "t": 12.0,
+    "crop": [
+     0,
+     200,
+     1400,
+     900
+    ],
+    "title": "Default",
+    "sub": "As drawn"
+   },
+   "right": {
+    "src": "a",
+    "t": 18.0,
+    "crop": [
+     0,
+     200,
+     1400,
+     900
+    ],
+    "title": "Recolored",
+    "sub": "One token",
+    "accent": true
+   }
+  },
+  {
+   "type": "panel",
+   "dur": 8.0,
+   "caption": {
+    "n": 4,
+    "text": "What the team receives"
+   },
+   "panel": {
+    "lines": [
+     [
+      "h",
+      "Proposal: week grid"
+     ],
+     [
+      "k",
+      "Recommends: Accept"
+     ],
+     [
+      "s",
+      "Requested by alex.doe@example.com"
+     ]
+    ]
+   }
+  }
+ ]
+}

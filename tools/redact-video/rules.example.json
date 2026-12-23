@@ -1,0 +1,9 @@
+[
+  { "find": "Northwind\\s*Studio", "replace": "Cloud Studio" },
+  { "find": "Northwind\\s*Po\\w*", "replace": "Cloud Portal" },
+  { "find": "Project\\s*Falcon", "replace": "Atlas" },
+  { "find": "[a-z]+\\.[a-z]+@northwind\\.com", "replace": "alex.doe@example.com" },
+  { "find": "\\bNW1\\b", "replace": "Classic", "measureAs": "NW1" },
+  { "find": "northwind\\w*", "replace": "acme", "caseInsensitive": true, "logo": true },
+  { "find": "Northwind", "replace": "Acme" }
+]

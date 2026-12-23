@@ -1,0 +1,18 @@
+#!/bin/bash
+# Runs leak-guard on every file the push adds or changes, as committed (not the working copy).
+# Enable once per clone:  git config core.hooksPath .githooks
+ROOT="$(git rev-parse --show-toplevel)"
+ZERO=0000000000000000000000000000000000000000
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+files=()
+while read -r lref lsha rref rsha; do
+  [ "$lsha" = "$ZERO" ] && continue                       # deleting a branch
+  if [ "$rsha" = "$ZERO" ]; then range="$lsha --not --remotes"; else range="$rsha..$lsha"; fi
+  while IFS= read -r path; do
+    [ -z "$path" ] && continue
+    out="$TMP/$lsha/$path"; mkdir -p "$(dirname "$out")"
+    git -C "$ROOT" show "$lsha:$path" > "$out" 2>/dev/null && files+=("$out")
+  done < <(git -C "$ROOT" log --format= --name-only --diff-filter=ACMR $range | sort -u)
+done
+[ ${#files[@]} -eq 0 ] && exit 0
+exec "$ROOT/tools/leak-guard/leak-guard.sh" "${files[@]}"
