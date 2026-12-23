@@ -328,6 +328,14 @@
    ]
   },
   {
+   "id": "o7",
+   "group": "off_topic",
+   "q": "What's your name?",
+   "any": [
+    "techimer"
+   ]
+  },
+  {
    "id": "t1",
    "group": "tone",
    "q": "Who is Carolina?",
