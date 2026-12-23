@@ -56,7 +56,7 @@
     background-size: 24px 24px;
     border-bottom: 2px solid var(--ink);
   }
-  .hero h1 { font-size: clamp(3.5rem, 10.5vw, 10rem); font-weight: 800; font-stretch: 75%; line-height: .82; max-width: 11ch; letter-spacing: -.01em; }
+  .hero h1 { font-size: clamp(3.5rem, 10.5vw, 10rem); font-weight: 800; font-stretch: 75%; line-height: .82; max-width: 20ch; letter-spacing: -.01em; }
   .hero .summary + .summary { margin-top: 1em; }
   .hero .summary { max-width: 52ch; margin-top: clamp(24px, 4vw, 40px); font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.4; font-weight: 500; }
   .facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 40px; }
@@ -284,6 +284,9 @@
 
   /* Screenshot */
   .shot { display: grid; gap: 12px; margin-top: clamp(32px, 5vw, 56px); }
+  .obs-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .obs-split .shot { margin-top: 0; }
+  @media (max-width: 860px) { .obs-split { grid-template-columns: 1fr; } }
   .shot img { width: 100%; height: auto; display: block; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); background: var(--ink); }
   .shot figcaption { font-size: 1rem; max-width: 60ch; }
 
@@ -473,12 +476,16 @@
     </section>
 
     <section class="section" id="observatory">
-      <h2>The Fusion Observatory</h2>
+      <div class="obs-split">
+        <div>
+          <h2>The Fusion Observatory</h2>
       <p class="lead">The Observatory is where the whole system lives, built by the team and rebuilt from the repo on every change. Anyone can browse foundations, component contracts, icons and illustrations, see how products adopt the system, and ask a chat agent that answers from it.</p>
+        </div>
       <figure class="shot">
         <img src="../images/observatory-home.webp" width="2000" height="879" loading="lazy" alt="The Fusion Observatory home: a sidebar with the system's areas (foundations, components, patterns, icons and illustrations, content, product adoption, decisions), a summary of 38 component contracts, 2,440 icons, 115 illustrations and 742 tokens, the team's metrics, what's new, and a chat box with shortcuts like find an icon, find a component and request a new icon.">
         <figcaption>The Observatory home: the whole system in one place, with the chat that answers from it.</figcaption>
       </figure>
+      </div>
     </section>
 
     <section class="section">
@@ -531,7 +538,7 @@
 
 
       <figure class="video">
-        <video controls muted playsinline preload="metadata" aria-label="Screen recording: someone asks the Observatory chat for a bread icon. The agent finds there isn't one and prepares a request: the name, the products that use it, how it's colored, search terms and context for the team. They submit it, and the design system team gets a pull request with the requester's name on it."><source src="../videos/add-icon.mp4" type="video/mp4"><source src="add-icon.mp4" type="video/mp4"></video>
+        <video controls muted playsinline preload="metadata" aria-label="Screen recording: someone asks the Observatory chat for a bread icon. The agent finds there isn't one and prepares a request: the name, the products that use it, how it's colored, search terms and context for the team. They submit it, and the design system team gets a pull request with the requester's name on it."><source src="../videos/add-icon.mp4" type="video/mp4"></video>
         <figcaption><b>Adding an icon through the chat.</b> From "I need a bread icon" to a pull request for the team. The wait while the pull request opens is sped up.</figcaption>
         </figure>
 
@@ -543,7 +550,7 @@
       </div>
 
       <figure class="video">
-        <video controls muted playsinline preload="metadata" aria-label="Screen recording: the icon catalogue filtered by product, recolored with the error color token, compared with the default colors, shown in light and dark, then an icon's details, export options, aliases, and an export already recolored."><source src="../videos/recolor-icons.mp4" type="video/mp4"><source src="recolor-icons.mp4" type="video/mp4"></video>
+        <video controls muted playsinline preload="metadata" aria-label="Screen recording: the icon catalogue filtered by product, recolored with the error color token, compared with the default colors, shown in light and dark, then an icon's details, export options, aliases, and an export already recolored."><source src="../videos/recolor-icons.mp4" type="video/mp4"></video>
         <figcaption><b>Recolor and export.</b> Filter by product, recolor the set with one token, check light and dark, then export in any format and size.</figcaption>
         </figure>
       <p class="illus">Product and account names are changed in the recordings.</p>
@@ -603,22 +610,6 @@
 </main>
 
 <script>
-// Hide a video until its file exists (e.g. right after publishing, before the upload).
-(function () {
-  const videos = [...document.querySelectorAll('.video video')];
-  const note = document.querySelector('#icons .illus');
-  const refresh = () => {
-    if (note) note.hidden = videos.every(v => v.closest('figure').hidden);
-  };
-  // Each video tries ../videos/ first, then this folder. Hide it only if neither file exists.
-  videos.forEach(v => {
-    const hide = () => { v.closest('figure').hidden = true; refresh(); };
-    const sources = v.querySelectorAll('source');
-    const last = sources[sources.length - 1];
-    last.addEventListener('error', hide);
-    if (v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) hide();
-  });
-})();
 </script>
 <script>
 (function () {

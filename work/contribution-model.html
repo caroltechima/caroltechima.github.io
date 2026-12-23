@@ -57,7 +57,7 @@
     background-size: 24px 24px;
     border-bottom: 2px solid var(--ink);
   }
-  .hero h1 { font-size: clamp(3.5rem, 10.5vw, 10rem); font-weight: 800; font-stretch: 75%; line-height: .82; max-width: 12ch; letter-spacing: -.01em; }
+  .hero h1 { font-size: clamp(3.5rem, 10.5vw, 10rem); font-weight: 800; font-stretch: 75%; line-height: .82; max-width: 20ch; letter-spacing: -.01em; }
   .hero .summary { max-width: 52ch; margin-top: clamp(24px, 4vw, 40px); font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.4; font-weight: 500; }
   .facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 40px; }
   .facts dt { font-size: .875rem; color: var(--muted); }
@@ -120,7 +120,7 @@
   .preview[hidden] { display: none; }
 
   /* Triage card */
-  .triage-layout { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: start; margin-top: 40px; }
+  .triage-layout { display: grid; grid-template-columns: minmax(0, 780px); gap: clamp(32px, 5vw, 72px); align-items: start; margin-top: 40px; }
   .triage { border: 2px solid var(--ink); border-radius: 20px; background: var(--paper); box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
   .triage-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 18px 22px; border-bottom: 2px solid var(--ink); background: var(--sun); }
   .triage-top strong { font-size: 1.2rem; }
@@ -134,6 +134,26 @@
   .meter--low { background: var(--mint); }
   .meter--mid { background: var(--sun); }
   .meter--accept { background: var(--violet); color: #fff; }
+  .meter--redirect { background: var(--pink); }
+  .decide { padding: 18px 22px 22px; border-top: 2px solid var(--ink); background: #F6F5FB; }
+  .decide-q { font-weight: 700; font-size: .95rem; margin-bottom: 10px; }
+  .decide-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .decide-opt { display: flex; align-items: center; gap: 4px; padding: 12px 14px; border: 1.5px solid #CFCEDC; border-radius: 12px; background: var(--paper); font: inherit; color: var(--ink); cursor: pointer; text-align: left; transition: box-shadow .12s, border-color .12s; }
+  .decide-opt small { font-size: .85rem; color: var(--muted); }
+  .decide-opt:hover { border-color: var(--ink); }
+  .decide-opt[aria-pressed="true"] { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .decide-out { margin-top: 12px; font-size: 1rem; max-width: 60ch; }
+  .decide-out[hidden] { display: none; }
+  @media (max-width: 560px) { .decide-opts { grid-template-columns: 1fr; } }
+  .scores { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .score { --c: var(--ink); display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1.5px solid #DCDBE6; border-radius: 10px; background: #FAFAFC; font-size: .85rem; line-height: 1.2; }
+  .score--low { --c: #2E9E4F; }
+  .score--high { --c: #D93A3A; }
+  .score-k { color: var(--muted); }
+  .score-v { color: var(--c); font-weight: 700; }
+  .bars { display: inline-flex; gap: 3px; }
+  .bars i { width: 14px; height: 6px; border-radius: 3px; background: #DAD9E4; }
+  .bars i.on { background: var(--c); }
   .paths { display: grid; gap: 16px; }
   .path { padding: 18px 20px; border: 2px solid var(--ink); border-radius: 16px; background: var(--paper); }
   .path h3 { display: inline-block; font-size: 1rem; padding: 2px 12px; border: 2px solid var(--ink); border-radius: 999px; margin-bottom: 10px; }
@@ -168,14 +188,36 @@
   .part-line > code, .part-line > .script { justify-self: start; margin-top: 2px; }
   .part-line p { font-size: 1rem; }
 
+  /* Skills and scripts timeline */
+  .tl { margin-top: 28px; }
+  .tl-steps { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .tl-steps::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 21px; height: 2px; background: var(--ink); }
+  .tl-step { position: relative; display: grid; justify-items: center; gap: 10px; padding: 0 4px 12px; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; text-align: center; }
+  .tl-step .n { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); font-weight: 800; transition: background-color .15s, transform .15s; }
+  .tl-step:hover .n { background: var(--sun); }
+  .tl-step[aria-selected="true"] .n { background: var(--violet); color: #fff; transform: scale(1.08); box-shadow: 3px 3px 0 var(--ink); }
+  .tl-label { font-size: .95rem; font-weight: 600; line-height: 1.2; }
+  .tl-step[aria-selected="true"] .tl-label { font-weight: 800; }
+  .tl-step[aria-selected="true"]::after { content: ""; position: absolute; z-index: 2; bottom: -17px; left: 50%; width: 16px; height: 16px; margin-left: -8px; background: var(--paper); border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); transform: rotate(45deg); }
+  .tl-panels { position: relative; margin-top: 8px; }
+  .tl-panel { display: grid; gap: 12px; padding: 22px 24px; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); box-shadow: 5px 5px 0 var(--ink); }
+  .tl-panel[hidden] { display: none; }
+  .tl-panel h4 { font-size: 1.1rem; font-weight: 800; }
+  @media (max-width: 760px) {
+    .tl-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; }
+    .tl-steps::before { display: none; }
+    .tl-step[aria-selected="true"]::after { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tl-step .n { transition: none; } }
+
   /* Decision memory loop */
-  .memory { margin-top: 28px; padding: clamp(20px, 3vw, 36px); border: 2px solid var(--ink); border-radius: 20px; background-color: var(--paper); background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px); background-size: 20px 20px; }
+  .memory { margin-top: 28px; }
   .memory-row { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .memory-node { position: relative; padding: 16px 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 3px 3px 0 var(--ink); font-size: .95rem; line-height: 1.45; }
   .memory-node small { display: grid; place-items: center; width: 26px; height: 26px; margin-bottom: 10px; border: 2px solid var(--ink); border-radius: 50%; background: var(--mint); font-weight: 800; font-size: .8rem; }
   .memory-node strong { display: block; font-size: 1.05rem; margin-bottom: 6px; }
   .memory-node--team { background: var(--sun); }
-  .memory-node--ask { background: var(--violet); color: #fff; }
+  .memory-node--ask { background: var(--paper); color: var(--ink); }
   .memory-node--ask code.skill { color: var(--ink); }
   .memory-node:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 50%; transform: translateY(-50%); font-weight: 800; z-index: 1; }
   .memory-return { margin-top: 20px; padding: 10px 16px; border: 2px dashed var(--ink); border-radius: 12px; text-align: center; font-weight: 700; background: var(--canvas); }
@@ -272,7 +314,7 @@
     <section class="section" id="film">
       <h2>See it in 40 seconds</h2>
       <figure class="film">
-        <video controls muted playsinline preload="metadata" aria-label="Screen recording: a designer asks Claude for a prototype. Claude checks the design system, finds nothing for a week-hours grid, and records it as a new piece. In the prototype, the designer switches between the list the system has today and the proposed grid, answers a few questions and sends it. The design system team receives it triaged as pass with concerns, recommending accept."><source src="../videos/contribution-model.mp4" type="video/mp4"><source src="contribution-model.mp4" type="video/mp4"></video>
+        <video controls muted playsinline preload="metadata" aria-label="Screen recording: a designer asks Claude for a prototype. Claude checks the design system, finds nothing for a week-hours grid, and records it as a new piece. In the prototype, the designer switches between the list the system has today and the proposed grid, answers a few questions and sends it. The design system team receives it triaged as pass with concerns, recommending accept."><source src="../videos/contribution-model.mp4" type="video/mp4"></video>
         <figcaption>From a designer's request to a triaged proposal. Some steps are sped up, and product and account names are changed.</figcaption>
       </figure>
     </section>
@@ -295,47 +337,27 @@
       </ol>
       <h3 class="sub-h">The skills and scripts behind it</h3>
       <p class="lead">Skills tell Claude what to do at each step and when. Scripts do the parts that have to be exact every time. These are the same skills as in the <a href="design-system-plugin.html#map">skills map in Part 2</a>.</p>
-      <ol class="engine">
-        <li class="engine-row">
-          <div class="engine-stage"><span class="n">1</span><b>Spot the gap</b></div>
-          <div class="engine-parts">
-            <div class="part-line"><code class="skill">explore-an-idea</code><p>Looks for the closest existing components and past decisions before building anything, and shows what can be reused and what would be new.</p></div>
+      <div class="tl">
+        <div class="tl-steps" role="tablist" aria-label="Steps of the contribution model">
+          <button type="button" class="tl-step" role="tab" id="tl-1" aria-selected="true" aria-controls="tlp-1" tabindex="0"><span class="n">1</span><span class="tl-label">Spot the gap</span></button>
+          <button type="button" class="tl-step" role="tab" id="tl-2" aria-selected="false" aria-controls="tlp-2" tabindex="-1"><span class="n">2</span><span class="tl-label">Record it as new</span></button>
+          <button type="button" class="tl-step" role="tab" id="tl-3" aria-selected="false" aria-controls="tlp-3" tabindex="-1"><span class="n">3</span><span class="tl-label">Ask why</span></button>
+          <button type="button" class="tl-step" role="tab" id="tl-4" aria-selected="false" aria-controls="tlp-4" tabindex="-1"><span class="n">4</span><span class="tl-label">Propose and triage</span></button>
+          <button type="button" class="tl-step" role="tab" id="tl-5" aria-selected="false" aria-controls="tlp-5" tabindex="-1"><span class="n">5</span><span class="tl-label">Send to the team</span></button>
+          <button type="button" class="tl-step" role="tab" id="tl-6" aria-selected="false" aria-controls="tlp-6" tabindex="-1"><span class="n">6</span><span class="tl-label">Remember the decision</span></button>
+        </div>
+        <div class="tl-panels">
+          <div class="tl-panel" role="tabpanel" id="tlp-1" aria-labelledby="tl-1"><h4>1. Spot the gap</h4><div class="part-line"><code class="skill">explore-an-idea</code><p>Looks for the closest existing components and past decisions before building anything, and shows what can be reused and what would be new.</p></div>
             <div class="part-line"><code class="skill">check-screen</code><p>Catches anything on a screen the system doesn't have. It doesn't block the work: the gap goes into this flow.</p></div>
-            <div class="part-line"><span class="script">Script</span><p>A guard stops direct changes to a design system component and routes them here, so nothing changes the system without a proposal.</p></div>
-          </div>
-        </li>
-        <li class="engine-row">
-          <div class="engine-stage"><span class="n">2</span><b>Record it as new</b></div>
-          <div class="engine-parts">
-            <div class="part-line"><code class="skill">explore-an-idea</code><p>Builds the new piece and marks it as a possible proposal, so the prototype keeps working and the gap is on record.</p></div>
-          </div>
-        </li>
-        <li class="engine-row">
-          <div class="engine-stage"><span class="n">3</span><b>Ask why</b></div>
-          <div class="engine-parts">
-            <div class="part-line"><code class="skill">ask-clearly</code><p>Turns what the team needs to know into short questions in plain words, with the likely answers as options to pick.</p></div>
-          </div>
-        </li>
-        <li class="engine-row">
-          <div class="engine-stage"><span class="n">4</span><b>Propose and triage</b></div>
-          <div class="engine-parts">
-            <div class="part-line"><code class="skill">propose-change</code><p>Checks whether something similar exists or was already decided, writes the proposal with the prototype as evidence, and assesses it: concerns, impact, blast radius and a recommendation.</p></div>
-          </div>
-        </li>
-        <li class="engine-row">
-          <div class="engine-stage"><span class="n">5</span><b>Send to the team</b></div>
-          <div class="engine-parts">
-            <div class="part-line"><code class="skill">send-to-team</code><p>Summarizes the change in plain words, packages it with the prototype and the rules it touches, and opens a review for the team on GitHub.</p></div>
-          </div>
-        </li>
-        <li class="engine-row">
-          <div class="engine-stage"><span class="n">6</span><b>Remember the decision</b></div>
-          <div class="engine-parts">
-            <div class="part-line"><code class="skill">record-decision</code><p>Writes the team's decision in the decision log, linked to the components it affects.</p></div>
-            <div class="part-line"><span class="script">Script</span><p>Validates every decision entry before it's saved, so the log stays something Claude can read and trust.</p></div>
-          </div>
-        </li>
-      </ol>
+            <div class="part-line"><span class="script">Script</span><p>A guard stops direct changes to a design system component and routes them here, so nothing changes the system without a proposal.</p></div></div>
+          <div class="tl-panel" role="tabpanel" id="tlp-2" aria-labelledby="tl-2" hidden><h4>2. Record it as new</h4><div class="part-line"><code class="skill">explore-an-idea</code><p>Builds the new piece and marks it as a possible proposal, so the prototype keeps working and the gap is on record.</p></div></div>
+          <div class="tl-panel" role="tabpanel" id="tlp-3" aria-labelledby="tl-3" hidden><h4>3. Ask why</h4><div class="part-line"><code class="skill">ask-clearly</code><p>Turns what the team needs to know into short questions in plain words, with the likely answers as options to pick.</p></div></div>
+          <div class="tl-panel" role="tabpanel" id="tlp-4" aria-labelledby="tl-4" hidden><h4>4. Propose and triage</h4><div class="part-line"><code class="skill">propose-change</code><p>Checks whether something similar exists or was already decided, writes the proposal with the prototype as evidence, and assesses it: concerns, impact, blast radius and a recommendation.</p></div></div>
+          <div class="tl-panel" role="tabpanel" id="tlp-5" aria-labelledby="tl-5" hidden><h4>5. Send to the team</h4><div class="part-line"><code class="skill">send-to-team</code><p>Summarizes the change in plain words, packages it with the prototype and the rules it touches, and opens a review for the team on GitHub.</p></div></div>
+          <div class="tl-panel" role="tabpanel" id="tlp-6" aria-labelledby="tl-6" hidden><h4>6. Remember the decision</h4><div class="part-line"><code class="skill">record-decision</code><p>Writes the team's decision in the decision log, linked to the components it affects.</p></div>
+            <div class="part-line"><span class="script">Script</span><p>Validates every decision entry before it's saved, so the log stays something Claude can read and trust.</p></div></div>
+        </div>
+      </div>
       <h3 class="sub-h">What the team receives</h3>
       <p class="lead">Every proposal arrives assessed, so the team starts from a recommendation instead of a blank page. They still make the call.</p>
       <div class="triage-layout">
@@ -343,14 +365,18 @@
           <div class="triage-top"><strong>Week grid of allowed hours</strong><span class="verdict">Pass, with concerns</span></div>
           <dl>
             <dt>Concerns</dt><dd>A new component that only one screen needs.</dd>
-            <dt>Recommends</dt><dd><span class="meter meter--accept">Accept</span>It changes nothing that exists and fixes a real problem.</dd>
-            <dt>Blast radius</dt><dd><span class="meter meter--low">Low</span>Only this screen uses it.</dd>
-            <dt>Impact</dt><dd><span class="meter meter--mid">Medium</span>With the list, overlapping or missing hours stay hidden.</dd>
+            <dt>Recommends</dt><dd><span class="meter meter--accept">Accept</span>It changes nothing that exists and fixes a real problem.
+              <div class="scores"><span class="score score--mid" title="With the list, overlapping or missing hours stay hidden."><span class="score-k">Impact</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="score-v">medium</span></span><span class="score score--low" title="Only this screen uses it."><span class="score-k">Blast radius</span><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="score-v">low</span></span><span class="score score--high" title="A new component: dragging, keyboard, focus and states, in each library that takes it."><span class="score-k">Effort</span><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="score-v">high</span></span></div></dd>
           </dl>
-        </div>
-        <div class="paths">
-          <div class="path path--accept"><h3>Accept</h3><p>The piece becomes part of the design system, and the decision is recorded so the next prototype can use it.</p></div>
-          <div class="path path--redirect"><h3>Redirect</h3><p>The designer is pointed to what already exists, with the reason, and the prototype switches back. The decision is recorded too.</p></div>
+          <div class="decide">
+            <p class="decide-q">The team decides</p>
+            <div class="decide-opts" role="group" aria-label="Team decision">
+              <button type="button" class="decide-opt" aria-pressed="true" data-d="accept"><span class="meter meter--accept">Accept</span><small>Recommended</small></button>
+              <button type="button" class="decide-opt" aria-pressed="false" data-d="redirect"><span class="meter meter--redirect">Redirect</span><small>To what exists</small></button>
+            </div>
+            <p class="decide-out" data-out="accept" aria-live="polite">The piece becomes part of the design system, and the decision is recorded so the next prototype can use it.</p>
+            <p class="decide-out" data-out="redirect" aria-live="polite" hidden>The designer is pointed to what already exists, with the reason, and the prototype switches back. The decision is recorded too.</p>
+          </div>
         </div>
       </div>
 
@@ -381,16 +407,6 @@
 </main>
 
 <script>
-// Hide the video section until the file exists (e.g. right after publishing, before the upload).
-(function () {
-  // Tries ../videos/ first, then this folder. Hide the section only if neither file exists.
-  const v = document.querySelector('#film video');
-  const hide = () => { document.getElementById('film').hidden = true; };
-  const sources = v.querySelectorAll('source');
-  sources[sources.length - 1].addEventListener('error', hide);
-  if (v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) hide();
-})();
-
 // Panel illustration: switch between what exists and the proposal.
 (function () {
   const grid = document.getElementById('grid-preview');
@@ -406,6 +422,34 @@
   choices.forEach(btn => btn.addEventListener('click', () => {
     choices.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     document.querySelectorAll('[data-preview]').forEach(p => { p.hidden = p.dataset.preview !== btn.dataset.show; });
+  }));
+})();
+</script>
+<script>
+// Skills and scripts: a step timeline; each step shows its skills and scripts.
+(function () {
+  const tabs = [...document.querySelectorAll('.tl-step')];
+  const select = t => {
+    tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); const n = tabs[(i + k + tabs.length) % tabs.length]; select(n); n.focus(); }
+      if (e.key === 'Home') { e.preventDefault(); select(tabs[0]); tabs[0].focus(); }
+      if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1]); tabs[tabs.length - 1].focus(); }
+    });
+  });
+})();
+</script>
+<script>
+// Triage: the team's two choices, inside the card.
+(function () {
+  const opts = [...document.querySelectorAll('.decide-opt')];
+  opts.forEach(o => o.addEventListener('click', () => {
+    opts.forEach(x => x.setAttribute('aria-pressed', String(x === o)));
+    document.querySelectorAll('.decide-out').forEach(p => { p.hidden = p.dataset.out !== o.dataset.d; });
   }));
 })();
 </script>
