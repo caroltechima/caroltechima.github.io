@@ -216,6 +216,9 @@
   .ship-tag { font-size: .8rem; font-weight: 700; padding: 2px 12px; border: 2px solid var(--ink); border-radius: 999px; white-space: nowrap; }
   .ship-tag--npm { background: var(--sun); }
   .ship-tag--plugin { background: var(--violet); color: #fff; }
+  .stream--new { display: none; }
+  .is-after .stream--new { display: flex; }
+  .stream--new::after { content: "new"; position: absolute; top: -20px; right: -10px; display: grid; place-items: center; width: 50px; height: 50px; padding: 0 3px 3px 0; color: #fff; font-size: .8rem; font-weight: 800; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpolygon points='28.00,2.00 33.82,6.27 41.00,5.48 43.91,12.09 50.52,15.00 49.73,22.18 54.00,28.00 49.73,33.82 50.52,41.00 43.91,43.91 41.00,50.52 33.82,49.73 28.00,54.00 22.18,49.73 15.00,50.52 12.09,43.91 5.48,41.00 6.27,33.82 2.00,28.00 6.27,22.18 5.48,15.00 12.09,12.09 15.00,5.48 22.18,6.27' transform='translate%282.5 2.5%29' fill='%2317153A'/%3E%3Cpolygon points='28.00,2.00 33.82,6.27 41.00,5.48 43.91,12.09 50.52,15.00 49.73,22.18 54.00,28.00 49.73,33.82 50.52,41.00 43.91,43.91 41.00,50.52 33.82,49.73 28.00,54.00 22.18,49.73 15.00,50.52 12.09,43.91 5.48,41.00 6.27,33.82 2.00,28.00 6.27,22.18 5.48,15.00 12.09,12.09 15.00,5.48 22.18,6.27' fill='%23E5352B' stroke='%2317153A' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(12deg); }
   .stream h3 { font-size: 1.4rem; font-weight: 800; font-stretch: 85%; line-height: 1.1; }
   .stream p { font-size: 1rem; line-height: 1.5; }
   .is-after .stream { background: #F4FFFA; }
@@ -428,7 +431,7 @@
         <article class="stream">
           <div class="stream-head"><h3>Tokens</h3><span class="ship-tag ship-tag--npm" data-after>npm package</span></div>
           <p data-before>Names made sense to the people who created them. Why a token existed, and what replaced an old one, lived in people's heads.</p>
-          <p data-after>Every token says what it's for, when not to use it and what to use instead, so agents choose by meaning, not by color. Released as an npm package on Azure Artifacts.</p>
+          <p data-after>Every token has metadata and a description: what it's for, when not to use it and what to use instead, so agents choose by meaning, not by color. Released as an npm package on Azure Artifacts.</p>
           <div class="sample" aria-hidden="true">
             <div data-before><span class="sw-dot" style="background:#f56451"></span><b>red-7</b><br><span class="k">#f56451</span><br><span class="k">Used for… it depends who you ask</span></div>
             <div data-after><span class="sw-dot" style="background:#f56451"></span><b>semantic.color.text.error</b><br><span class="k">For:</span> short error messages, like help text under an input<br><span class="k">Don't:</span> long text. Use <code>text.primary</code><br><span class="k">Pairs with:</span> <span class="tag">surface.error</span><span class="tag">icon.error</span></div>
@@ -456,7 +459,7 @@
         </article>
 
         <article class="stream">
-          <div class="stream-head"><h3>Token rule book</h3><span class="ship-tag ship-tag--plugin" data-after>plugin</span></div>
+          <div class="stream-head"><h3><span data-before>Rules lived scattered</span><span data-after>Token rule book</span></h3><span class="ship-tag ship-tag--plugin" data-after>plugin</span></div>
           <p data-before>There was no rule book. Token guidance was spread across Confluence pages and Slack messages.</p>
           <p data-after>Written rules for which token family goes on which property, applied automatically to any screen.</p>
           <div class="sample" aria-hidden="true">
@@ -465,7 +468,7 @@
           </div>
         </article>
 
-        <article class="stream">
+        <article class="stream stream--new">
           <h3>One home: the Fusion Observatory</h3>
           <p data-before>The Observatory didn't exist yet. The system had several homes, and they weren't in sync.</p>
           <p data-after>One site for the whole system, rebuilt from the repo on every change: foundations, component contracts, icons, product adoption, and a chat that answers from the system.</p>
