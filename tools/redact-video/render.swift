@@ -38,6 +38,7 @@ struct Segment: Codable {
   var panelBg: Side?          // background still for panel scenes
   var fade: Double?           // crossfade into this segment, seconds (default 0.25)
   var covers: [[Double]]?     // logos and marks to hide: [x, y, w, h] in source px, filled with the colour around them
+  var letterbox: Bool?        // allow a camera wider than the recording's 16:9 (thin bars top and bottom)
 }
 struct EDL: Codable {
   var fps: Double
@@ -281,9 +282,11 @@ func cluster(_ key: String, _ r: CGRect, loose: Bool = false) -> Cluster? {
     let mw = medC(c.x1) - medC(c.x0)
     let sameWord = abs(r.width - mw) < max(8, mw * 0.2) && abs(r.minX - medC(c.x0)) < max(8, r.height)
     let inside = r.minX >= medC(c.x0) - 8 && r.maxX <= medC(c.x1) + 8 && c.lx.count >= 8
+    // mostly the same box as a well-known still word (recognition drew the box a little differently this frame)
+    let mostly = c.lx.count >= 8 && c.still && overlap > 0 && overlap / max(1, min(r.width, mw)) > 0.7
     // strict: nearest same-word group. loose: the widest group that holds this match (never a narrower one)
     let score = loose ? -mw : dy
-    if dy < r.height * 0.45 && overlap > 0 && (loose ? (inside || sameWord) : sameWord) && (best == nil || score < best!.0) { best = (score, c) }
+    if dy < r.height * 0.45 && overlap > 0 && (loose ? (inside || sameWord || mostly) : sameWord) && (best == nil || score < best!.0) { best = (score, c) }
   }
   return best?.1
 }
@@ -480,7 +483,10 @@ func cleanFrame(_ srcKey: String, _ t: Double) -> CGImage {
         if c.patches.count < 21 && c.lx.count % 3 == 1 { c.patches.append(c.gray(px)) }
       } else if let c = cluster(ck, r, loose: true), c.lx.count >= 3 {
         func iqr(_ v: [CGFloat]) -> CGFloat { let s = v.sorted(); return s[s.count * 3 / 4] - s[s.count / 4] }
-        if iqr(c.cy) <= 3 && iqr(c.x0) <= 4 && abs(medC(c.cy) - r.midY) <= max(6, r.height * 0.3) {   // a still word: pin it
+        // a still word that hasn't moved this frame (its ink top or bottom within 2px of usual): pin it.
+        // Real movement (a list scrolling a few pixels) follows the word instead.
+        let sameSpot = abs(inkTop - medI(c.tp)) <= 2 || abs(inkBot - medI(c.bt)) <= 2
+        if iqr(c.cy) <= 3 && iqr(c.x0) <= 4 && sameSpot && abs(medC(c.cy) - r.midY) <= max(6, r.height * 0.3) {
           inkLeft = medI(c.lx); inkRight = medI(c.rx); inkTop = medI(c.tp); inkBot = medI(c.bt); fullTop = medI(c.ft); fullBot = medI(c.fb)
         }
         size = medC(c.sz)
@@ -498,22 +504,36 @@ func cleanFrame(_ srcKey: String, _ t: Double) -> CGImage {
     // Shift the rest of the line to close a gap, or make room.
     let restStart = CGFloat(inkRight) + 1
     var restEnd = restStart
+    var roomRight: CGFloat = 0
     do {
       let bandH = max(6, fullBot - fullTop)
       let gapLimit = max(14, Int(Double(bandH) * 1.1))
-      var x = Int(restStart), gap = 0, lastInk = Int(restStart)
+      var x = Int(restStart), gap = 0, lastInk = Int(restStart), firstInk = -1
       let xEnd = Int(h.line.maxX) + 4
       while x <= xEnd {
         var ink = false
         for y in fullTop...fullBot where px.at(x, y).dist(bg) > thr { ink = true; break }
-        if ink { lastInk = x; gap = 0 } else { gap += 1; if gap > gapLimit { break } }
+        if ink { lastInk = x; gap = 0; if firstInk < 0 { firstInk = x } } else { gap += 1; if gap > gapLimit { break } }
         x += 1
       }
-      restEnd = CGFloat(lastInk) + 2
+      // Only text that follows after a normal word space belongs to this line. Anything further away
+      // (the next chip, a separate column) stays where it is.
+      let wordSpace = max(4, Int(Double(bandH) * 0.6))
+      restEnd = (firstInk >= 0 && firstInk - Int(restStart) <= wordSpace) ? CGFloat(lastInk) + 2 : restStart
+      // Room to the right before the container's edge (a chip's border or background change).
+      let midY = (fullTop + fullBot) / 2
+      var edge = Int(restStart)
+      while edge < Int(restStart) + bandH * 3 && edge < Int(h.line.maxX) + bandH * 3 {
+        if px.at(edge, midY).dist(bg) > 14 || px.at(edge, fullTop).dist(bg) > 14 || px.at(edge, fullBot).dist(bg) > 14 { break }
+        edge += 1
+      }
+      roomRight = max(0, CGFloat(edge) - restStart - max(3, CGFloat(bandH) * 0.3))
     }
     let hasRest = restEnd - restStart > 6
     let delta = (CGFloat(inkLeft) + avail) - (CGFloat(inkLeft) + w)
     if w > avail * 2.5 { sx = avail * 2.5 / w; w *= sx }
+    // On its own (a chip, a label): fit the space it has, condensing slightly rather than spilling over the edge.
+    if !hasRest && w > avail + roomRight { let k = max(0.82, (avail + roomRight) / w); sx *= k; w *= k }
     var fillR = CGRect(x: CGFloat(inkLeft) - 3, y: CGFloat(fullTop) - 2, width: CGFloat(inkRight - inkLeft) + 7, height: CGFloat(fullBot - fullTop) + 5)
     if h.coverLeft > 0 { fillR.origin.x -= r.height * h.coverLeft; fillR.size.width += r.height * h.coverLeft }
     box = fillR
@@ -593,12 +613,13 @@ func camRect(_ keys: [CamKey], _ t: Double, _ srcSize: CGSize) -> CGRect {
   }
   return r(keys.last!)
 }
-func clampCam(_ c: CGRect, _ size: CGSize) -> CGRect {
+func clampCam(_ c: CGRect, _ size: CGSize, letterbox: Bool = false) -> CGRect {
   var r = c
   if r.width > size.width { r.size = CGSize(width: size.width, height: size.width * 9 / 16) }
-  if r.height > size.height { r.size = CGSize(width: size.height * 16 / 9, height: size.height) }
+  if r.height > size.height && !letterbox { r.size = CGSize(width: size.height * 16 / 9, height: size.height) }
   r.origin.x = max(0, min(size.width - r.width, r.origin.x))
-  r.origin.y = max(0, min(size.height - r.height, r.origin.y))
+  // letterbox: a frame wider than the recording's 16:9 keeps its width and centres vertically (thin bars)
+  r.origin.y = r.height > size.height ? (size.height - r.height) / 2 : max(0, min(size.height - r.height, r.origin.y))
   return r
 }
 
@@ -657,7 +678,7 @@ func renderClip(_ ctx: CGContext, _ s: Segment, _ lt: Double) {
   let srcT = s.in! + lt * (s.speed ?? 1)
   let img = cleanFrame(s.src!, srcT)
   let src = sources[s.src!]!
-  let cam = clampCam(camRect(s.camera ?? [], lt, src.size), src.size)
+  let cam = clampCam(camRect(s.camera ?? [], lt, src.size), src.size, letterbox: s.letterbox ?? false)
   // crop region in source px -> output full frame
   let scale = CGFloat(OW) / cam.width
   let dst = CGRect(x: -cam.minX * scale, y: -cam.minY * scale, width: CGFloat(img.width) * scale, height: CGFloat(img.height) * scale)
