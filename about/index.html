@@ -48,8 +48,8 @@
     padding: clamp(120px, 18vh, 180px) var(--gutter) clamp(64px, 9vw, 120px);
     background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px); background-size: 24px 24px;
   }
-  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 72px); align-items: start; }
-  .hero .chat { width: 100%; max-width: 540px; justify-self: end; margin-right: 8px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
+  .hero .chat { width: 100%; max-width: 760px; justify-self: start; margin-right: 8px; }
   .hero h1 { font-size: clamp(3.5rem, 7.5vw, 8rem); font-weight: 800; font-stretch: 75%; line-height: .82; letter-spacing: -.01em; }
   .wave { display: inline-block; font-size: .78em; vertical-align: .05em; transform-origin: 70% 75%; animation: wave 1.6s ease-in-out .4s 2; }
   @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
@@ -68,11 +68,11 @@
     box-shadow: 8px 8px 0 var(--ink); overflow: hidden;
   }
   .chat-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding: 22px 22px 6px; }
+    padding: 22px 22px 14px; }
   .chat-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; font-stretch: 75%; line-height: .9; }
   .chat-head .who { display: flex; align-items: center; gap: 12px; }
   .chat-head .avatar { width: 52px; height: 52px; flex: none; }
-  .chat-head .note { font-size: .95rem; max-width: 40ch; color: var(--muted); }
+  .chat-head .note { font-size: .95rem; max-width: 60ch; color: var(--muted); }
   .log { padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 220px; max-height: 60vh; overflow-y: auto; }
   .log:empty { display: none; }
   .msg { overflow-wrap: anywhere; max-width: 85%; padding: 12px 16px; border-radius: 18px; line-height: 1.5; }
