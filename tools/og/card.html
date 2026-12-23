@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Social preview card template (1200×630). Rendered to images/og/*.png by tools/og/render.sh.
+     Query: ?k=kicker&t=title&s=subline&img=../../images/posters/x.jpg   (no img = homepage card) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/standard.css">
+<style>
+  :root { --canvas: #EDEDF2; --paper: #fff; --ink: #17153A; --violet: #5B3DF5; --pink: #FF5FA2; --sun: #FFC93C; --mint: #2ED69B; --dots: #C5C4D6; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; color: var(--ink);
+    background: var(--canvas) radial-gradient(circle, var(--dots) 1.4px, transparent 1.6px) 0 0 / 26px 26px;
+    position: relative; padding: 64px 64px 56px;
+  }
+  .tag { position: absolute; top: 48px; left: 64px; font: 600 22px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+         padding: 12px 20px; border: 3px solid var(--ink); border-radius: 999px; background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+  .kicker { display: inline-block; font-weight: 700; font-size: 24px; padding: 8px 18px; border: 3px solid var(--ink);
+            border-radius: 999px; background: var(--sun); box-shadow: 3px 3px 0 var(--ink); margin-bottom: 26px; }
+  .text { position: absolute; left: 64px; bottom: 64px; width: 560px; }
+  h1 { font-weight: 800; font-stretch: 75%; line-height: .88; font-size: 92px; letter-spacing: -.01em; }
+  .sub { margin-top: 22px; font-size: 26px; font-weight: 500; }
+  .shot { position: absolute; right: 52px; top: 118px; width: 470px; border: 4px solid var(--ink); border-radius: 16px; overflow: hidden;
+          box-shadow: 10px 10px 0 var(--ink); transform: rotate(2deg); background: var(--paper); }
+  .shot img { display: block; width: 100%; }
+  /* homepage: pieces instead of a screenshot */
+  .home h1 { font-size: 118px; }
+  .home .text { width: 640px; }
+  .piece { position: absolute; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); font-weight: 800; font-stretch: 75%;
+           display: grid; place-items: center; font-size: 44px; }
+</style>
+</head>
+<body>
+<span class="tag">techima@v2026</span>
+<div class="text"><span class="kicker" id="k"></span><h1 id="t"></h1><p class="sub" id="s"></p></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('k').textContent = q.get('k') || '';
+  document.getElementById('t').textContent = q.get('t') || '';
+  document.getElementById('s').textContent = q.get('s') || '';
+  if (!q.get('k')) document.getElementById('k').remove();
+  if (q.get('img')) {
+    const f = document.createElement('div'); f.className = 'shot';
+    const i = new Image(); i.src = q.get('img'); f.appendChild(i); document.body.appendChild(f);
+  } else {
+    document.body.classList.add('home');
+    const pieces = [
+      ['tokens', 'var(--violet)', '#fff', 760, 70, 230, 120, -8, 60],
+      ['icons', 'var(--pink)', 'var(--ink)', 930, 210, 190, 190, 6, 999],
+      ['skills', 'var(--sun)', 'var(--ink)', 720, 300, 210, 110, 4, 60],
+      ['contracts', 'var(--mint)', 'var(--ink)', 820, 430, 300, 110, -3, 60],
+    ];
+    for (const [label, bg, fg, x, y, w, h, rot, r] of pieces) {
+      const p = document.createElement('div'); p.className = 'piece'; p.textContent = label;
+      Object.assign(p.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', background: bg, color: fg,
+        transform: `rotate(${rot}deg)`, borderRadius: r + 'px' });
+      document.body.appendChild(p);
+    }
+  }
+</script>
+</body>
+</html>

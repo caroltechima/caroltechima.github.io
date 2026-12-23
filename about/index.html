@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About, Carolina Techima</title>
+<meta name="description" content="About Carolina Techima, UX/UI designer and design engineer. Ask the chat anything about her work, experience and life outside work; it answers from what she's written.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Carolina Techima">
+<meta property="og:title" content="About Carolina Techima">
+<meta property="og:description" content="Ask the chat anything about Carolina's work, experience and life outside work. It answers from what she's written.">
+<meta property="og:url" content="https://caroltechima.github.io/about/">
+<meta property="og:image" content="https://caroltechima.github.io/images/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carolina Techima's portfolio card">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/standard.css">
+<style>
+  :root {
+    --canvas: #EDEDF2; --paper: #FFFFFF; --ink: #17153A; --muted: #5a587a;
+    --violet: #5B3DF5; --pink: #FF5FA2; --sun: #FFC93C; --mint: #2ED69B; --dots: #C5C4D6;
+    --gutter: clamp(20px, 4vw, 48px);
+    --font: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--canvas); color: var(--ink); font-size: 1.125rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: .4em; padding: .4em 1em;
+    border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); box-shadow: 2px 2px 0 var(--ink);
+    font: 600 1rem/1.4 var(--font); color: var(--ink); text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: transform .12s, box-shadow .12s, background-color .12s;
+  }
+  .pill:hover { background: var(--sun); }
+  .pill:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+  .pill:disabled { opacity: .5; cursor: default; transform: none; }
+
+  .nav { position: absolute; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; padding: 18px var(--gutter); pointer-events: none; }
+  .nav a { pointer-events: auto; }
+
+  .hero {
+    padding: clamp(120px, 18vh, 180px) var(--gutter) clamp(40px, 6vw, 72px);
+    background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px); background-size: 24px 24px;
+  }
+  .hero h1 { font-size: clamp(3.5rem, 10.5vw, 10rem); font-weight: 800; font-stretch: 75%; line-height: .82; letter-spacing: -.01em; }
+  .hero .summary { max-width: 52ch; margin-top: clamp(24px, 4vw, 40px); font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.4; font-weight: 500; }
+  .hero .summary + .summary { margin-top: .8em; }
+
+  /* Chat */
+  .chat-wrap { padding: 0 var(--gutter) clamp(64px, 9vw, 120px); }
+  .chat {
+    max-width: 860px; background: var(--paper); border: 3px solid var(--ink); border-radius: 22px;
+    box-shadow: 8px 8px 0 var(--ink); overflow: hidden;
+  }
+  .chat-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 18px 22px; border-bottom: 2px solid var(--ink); background: var(--sun); }
+  .chat-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; font-stretch: 75%; line-height: .9; }
+  .chat-head .note { font-size: .95rem; max-width: 40ch; }
+  .log { padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 220px; max-height: 60vh; overflow-y: auto; }
+  .msg { overflow-wrap: anywhere; max-width: 85%; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 18px; line-height: 1.5; }
+  .msg p + p, .msg p + ul, .msg ul + p { margin-top: .6em; }
+  .msg ul { padding-left: 1.2em; }
+  @media (max-width: 600px) { .msg { max-width: 100%; } .log { padding: 16px; } }
+  .msg.user { align-self: flex-end; background: var(--violet); color: #fff; border-bottom-right-radius: 6px; }
+  .msg.bot { align-self: flex-start; background: var(--canvas); border-bottom-left-radius: 6px; }
+  .msg.bot a { color: var(--violet); font-weight: 600; }
+  .msg.thinking::after { content: ""; display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -2px;
+    background: var(--ink); animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .msg.thinking::after { animation: none; } }
+  .suggest[hidden] { display: none; }
+  .suggest { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 22px 18px; }
+  .suggest .pill { font-weight: 500; font-size: .95rem; white-space: normal; text-align: left; }
+  .ask { display: flex; gap: 10px; padding: 16px 22px 22px; border-top: 2px solid var(--ink); }
+  .ask label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ask input { flex: 1; min-width: 0; font: 500 1.05rem/1.4 var(--font); color: var(--ink); padding: .65em 1em;
+    border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); }
+  .ask input::placeholder { color: var(--muted); }
+  .ask .pill { background: var(--violet); color: #fff; padding: .55em 1.3em; }
+  .ask .pill:hover { background: var(--ink); }
+  .fine { padding: 0 22px 20px; font-size: .85rem; color: var(--muted); }
+
+  .closing { background: var(--violet); color: #fff; padding: clamp(64px, 9vw, 120px) var(--gutter); }
+  .closing h2 { font-size: clamp(2.5rem, 7vw, 6rem); font-weight: 800; font-stretch: 75%; line-height: .9; margin-bottom: 20px; }
+  .closing .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .closing .footer { margin-top: clamp(48px, 7vw, 96px); font-size: .9rem; opacity: .85; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="pill" href="../index.html">Back to home</a>
+  <a class="pill" href="../index.html#work">Work</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Hi, I'm Carolina</h1>
+    <p class="summary">I'm a UX/UI designer and design engineer. I work where design systems meet code.</p>
+    <p class="summary">Most of my recent work is about AI: writing the skills and guidelines that help agents and prototyping tools design like someone on the team, not like a stranger to the product.</p>
+  </section>
+
+  <section class="chat-wrap" aria-labelledby="chat-title">
+    <div class="chat" id="chat" data-endpoint="https://about-chat.carol-techima.workers.dev/chat">
+      <div class="chat-head">
+        <h2 id="chat-title">Ask me anything</h2>
+        <p class="note">An assistant answers from what I've written about myself and my work. If it doesn't know, it says so.</p>
+      </div>
+      <div class="log" id="log" aria-live="polite">
+        <div class="msg bot"><p>Hi! I can tell you about Carolina's work, experience and life outside work. What would you like to know?</p></div>
+      </div>
+      <div class="suggest" id="suggest">
+        <button class="pill" type="button">What did she build for the design system?</button>
+        <button class="pill" type="button">How does she work with AI?</button>
+        <button class="pill" type="button">What's her background?</button>
+        <button class="pill" type="button">What does she do outside work?</button>
+      </div>
+      <form class="ask" id="ask">
+        <label for="q">Your question</label>
+        <input id="q" name="q" type="text" maxlength="600" autocomplete="off" placeholder="Ask about Carolina…" required>
+        <button class="pill" type="submit" id="send">Ask</button>
+      </form>
+      <p class="fine">Runs on an open AI model on Cloudflare. Answers can be wrong; for anything important, <a href="mailto:carol.techima@gmail.com">email Carolina</a>. Questions aren't stored on this site.</p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>Say hello</h2>
+    <div class="links">
+      <a class="pill" href="mailto:carol.techima@gmail.com">Email me</a>
+      <a class="pill" href="https://www.linkedin.com/in/carolinatechima/">LinkedIn</a>
+      <a class="pill" href="https://github.com/caroltechima">GitHub</a>
+      <a class="pill" href="../index.html#work">See the work</a>
+    </div>
+    <p class="footer">Designed and built by Carolina Techima. © 2026</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const chat = document.getElementById('chat');
+  // The live Worker everywhere; add ?localworker to the address to use `wrangler dev` instead.
+  const ENDPOINT = new URLSearchParams(location.search).has('localworker') ? 'http://localhost:8787/chat' : chat.dataset.endpoint;
+  const log = document.getElementById('log');
+  const form = document.getElementById('ask');
+  const input = document.getElementById('q');
+  const send = document.getElementById('send');
+  const suggest = document.getElementById('suggest');
+  const history = [];
+  const FALLBACK = "The chat isn't available right now. You can email Carolina at [carol.techima@gmail.com](mailto:carol.techima@gmail.com).";
+
+  // Minimal, safe Markdown: escape everything, then allow links, bold, bullets and paragraphs.
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function render(md) {
+    const inline = (s) => esc(s)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, (_, t, u) =>
+        `<a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return md.trim().split(/\n{2,}/).map((block) => {
+      const lines = block.split('\n');
+      if (lines.every((l) => /^\s*[-*] /.test(l))) return '<ul>' + lines.map((l) => `<li>${inline(l.replace(/^\s*[-*] /, ''))}</li>`).join('') + '</ul>';
+      return `<p>${lines.map(inline).join('<br>')}</p>`;
+    }).join('');
+  }
+
+  function bubble(role, text) {
+    const el = document.createElement('div');
+    el.className = `msg ${role}`;
+    if (role === 'user') el.textContent = text; else el.innerHTML = render(text);
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  function busy(on) {
+    input.disabled = on; send.disabled = on;
+    suggest.querySelectorAll('button').forEach((b) => (b.disabled = on));
+  }
+
+  async function ask(question) {
+    question = question.trim();
+    if (!question) return;
+    suggest.hidden = true;
+    bubble('user', question);
+    history.push({ role: 'user', content: question });
+    const out = bubble('bot', '');
+    out.classList.add('thinking');
+    busy(true);
+    let text = '';
+    try {
+      if (!ENDPOINT) throw new Error('no endpoint');
+      const res = await fetch(ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history.slice(-12) }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        text = res.status === 503 ? FALLBACK : (err.error || FALLBACK);
+      } else {
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          text += dec.decode(value, { stream: true });
+          out.innerHTML = render(text);
+          log.scrollTop = log.scrollHeight;
+        }
+      }
+    } catch {
+      text = text || FALLBACK;
+    }
+    out.classList.remove('thinking');
+    out.innerHTML = render(text || FALLBACK);
+    log.scrollTop = log.scrollHeight;
+    history.push({ role: 'assistant', content: text || FALLBACK });
+    busy(false);
+    input.focus();
+  }
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); const q = input.value; input.value = ''; ask(q); });
+  suggest.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+})();
+</script>
+</body>
+</html>
