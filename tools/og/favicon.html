@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- Favicon template (512×512): the CT avatar piece. Rendered by tools/og/render-favicon.sh.
+     ?bg=1 fills the canvas (for the Apple touch icon, which can't be transparent). -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/standard.css">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 512px; height: 512px; background: transparent; overflow: hidden; }
+  body.bg { background: #EDEDF2; }
+  .ct { position: absolute; left: 24px; top: 24px; width: 464px; height: 464px; border-radius: 50%;
+        background: #2ED69B; border: 34px solid #17153A; display: grid; place-items: center; }
+  .bg .ct { left: 56px; top: 56px; width: 400px; height: 400px; border-width: 28px; }
+  .ct span { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-weight: 800; font-stretch: 75%;
+             font-size: 250px; line-height: 1; color: #17153A; transform: rotate(-8deg) translateY(-6px); letter-spacing: -.01em; }
+  .bg .ct span { font-size: 214px; }
+</style></head>
+<body><div class="ct"><span>CT</span></div>
+<script>if (new URLSearchParams(location.search).has('bg')) document.body.classList.add('bg');</script>
+</body></html>

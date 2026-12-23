@@ -15,6 +15,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Carolina Techima&#x27;s portfolio card">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/standard.css">
 <style>
   :root {
@@ -195,6 +198,10 @@
   }
   .p-check.is-on .box { background: var(--violet); color: #fff; }
   .p-token { width: 3.7em; height: 3.7em; border-radius: 8px; justify-content: center; background: var(--pink); font-weight: 800; }
+  .p-file, .p-term { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; border-radius: 10px; padding: .6em .95em; }
+  .p-file .glyph { color: var(--violet); font-weight: 700; }
+  .p-term { background: var(--ink); color: #fff; }
+  .p-term .glyph { color: var(--mint); font-weight: 700; }
 
   @media (max-width: 640px) {
     .piece[data-optional] { display: none; }
@@ -309,6 +316,9 @@
       <div class="piece p-check is-on" data-name="Checkbox" data-radius="10" data-action="toggle"><span class="box">✓</span><span>On brand</span></div>
       <div class="piece p-avatar" data-name="Avatar" data-shape="circle">CT</div>
       <div class="piece p-chip p-chip--mint" data-name="Chip" data-radius="pill">agents</div>
+      <div class="piece p-file" data-name="File / tokens.json" data-radius="10"><span class="glyph">{ }</span><span>.json</span></div>
+      <div class="piece p-chip p-chip--pink" data-name="Chip" data-radius="pill">skills</div>
+      <div class="piece p-term" data-name="Terminal" data-radius="10" data-optional><span class="glyph">&gt;_</span><span>scripts</span></div>
       <div class="piece p-chip p-chip--sun" data-name="Chip" data-radius="pill" data-optional>Figma to code</div>
       <div class="piece p-token" data-name="Spacing / 8" data-radius="8" data-optional>8px</div>
       <div class="piece p-swatch is-violet" data-name="Color / Violet 600" data-radius="12" data-optional><span class="swatch"></span><span class="hex">#5B3DF5</span></div>
