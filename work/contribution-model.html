@@ -194,8 +194,8 @@
 
   /* Skills and scripts timeline */
   .tl { margin-top: 28px; }
-  .tl-steps { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-  .tl-steps::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 21px; height: 2px; background: var(--ink); }
+  .tl-steps { position: relative; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
+  .tl-steps::before { content: ""; position: absolute; left: calc(100% / 18); right: calc(100% / 18); top: 21px; height: 2px; background: var(--ink); }
   .tl-step { position: relative; display: grid; justify-items: center; gap: 10px; padding: 0 4px 12px; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; text-align: center; }
   .tl-step .n { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); font-weight: 800; transition: background-color .15s, transform .15s; }
   .tl-step:hover .n { background: var(--sun); }
@@ -203,6 +203,11 @@
   .tl-label { font-size: .95rem; font-weight: 600; line-height: 1.2; }
   .tl-step[aria-selected="true"] .tl-label { font-weight: 800; }
   .tl-step[aria-selected="true"]::after { content: ""; position: absolute; z-index: 2; bottom: -17px; left: 50%; width: 16px; height: 16px; margin-left: -8px; background: var(--paper); border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); transform: rotate(45deg); }
+  .chip-k { display: inline-block; justify-self: start; margin-top: 2px; padding: 1px 10px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+  .chip-k--team { background: var(--mint); }
+  .chip-k--release { background: var(--pink); }
+  .tl-example { margin-top: 4px; padding-top: 12px; border-top: 1px dashed #CFCEDC; font-size: 1rem; max-width: 80ch; }
+  @media (max-width: 1100px) { .tl-label { font-size: .85rem; } }
   .tl-panels { position: relative; margin-top: 8px; }
   .tl-panel { display: grid; gap: 12px; padding: 22px 24px; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); box-shadow: 5px 5px 0 var(--ink); }
   .tl-panel[hidden] { display: none; }
@@ -340,7 +345,7 @@
         <li><h3>Triage</h3><p>The team gets the proposal with an assessment: concerns, impact, and a recommendation to accept it or redirect to what exists.</p></li>
       </ol>
       <h3 class="sub-h">The skills and scripts behind it</h3>
-      <p class="lead">Skills tell Claude what to do at each step and when. Scripts do the parts that have to be exact every time. These are the same skills as in the <a href="design-system-plugin.html#map">skills map in Part 2</a>.</p>
+      <p class="lead">Skills tell Claude what to do at each step and when. Scripts do the parts that have to be exact every time. These are the same skills as in the <a href="design-system-plugin.html#map">skills map in Part 2</a>. The last steps close the loop: every decision is recorded, so the next person who asks for something similar gets the answer straight away.</p>
       <div class="tl">
         <div class="tl-steps" role="tablist" aria-label="Steps of the contribution model">
           <button type="button" class="tl-step" role="tab" id="tl-1" aria-selected="true" aria-controls="tlp-1" tabindex="0"><span class="n">1</span><span class="tl-label">Spot the gap</span></button>
@@ -348,18 +353,21 @@
           <button type="button" class="tl-step" role="tab" id="tl-3" aria-selected="false" aria-controls="tlp-3" tabindex="-1"><span class="n">3</span><span class="tl-label">Ask why</span></button>
           <button type="button" class="tl-step" role="tab" id="tl-4" aria-selected="false" aria-controls="tlp-4" tabindex="-1"><span class="n">4</span><span class="tl-label">Propose and triage</span></button>
           <button type="button" class="tl-step" role="tab" id="tl-5" aria-selected="false" aria-controls="tlp-5" tabindex="-1"><span class="n">5</span><span class="tl-label">Send to the team</span></button>
-          <button type="button" class="tl-step" role="tab" id="tl-6" aria-selected="false" aria-controls="tlp-6" tabindex="-1"><span class="n">6</span><span class="tl-label">Remember the decision</span></button>
+          <button type="button" class="tl-step" role="tab" id="tl-6" aria-selected="false" aria-controls="tlp-6" tabindex="-1"><span class="n">6</span><span class="tl-label">The team decides</span></button>
+          <button type="button" class="tl-step" role="tab" id="tl-7" aria-selected="false" aria-controls="tlp-7" tabindex="-1"><span class="n">7</span><span class="tl-label">Remember the decision</span></button>
+          <button type="button" class="tl-step" role="tab" id="tl-8" aria-selected="false" aria-controls="tlp-8" tabindex="-1"><span class="n">8</span><span class="tl-label">Next plugin release</span></button>
+          <button type="button" class="tl-step" role="tab" id="tl-9" aria-selected="false" aria-controls="tlp-9" tabindex="-1"><span class="n">9</span><span class="tl-label">Someone asks something similar</span></button>
         </div>
         <div class="tl-panels">
-          <div class="tl-panel" role="tabpanel" id="tlp-1" aria-labelledby="tl-1"><h4>1. Spot the gap</h4><div class="part-line"><code class="skill">explore-an-idea</code><p>Looks for the closest existing components and past decisions before building anything, and shows what can be reused and what would be new.</p></div>
-            <div class="part-line"><code class="skill">check-screen</code><p>Catches anything on a screen the system doesn't have. It doesn't block the work: the gap goes into this flow.</p></div>
-            <div class="part-line"><span class="script">Script</span><p>A guard stops direct changes to a design system component and routes them here, so nothing changes the system without a proposal.</p></div></div>
+          <div class="tl-panel" role="tabpanel" id="tlp-1" aria-labelledby="tl-1"><h4>1. Spot the gap</h4><div class="part-line"><code class="skill">explore-an-idea</code><p>Looks for the closest existing components and past decisions before building anything, and shows what can be reused and what would be new.</p></div><div class="part-line"><code class="skill">check-screen</code><p>Catches anything on a screen the system doesn't have. It doesn't block the work: the gap goes into this flow.</p></div><div class="part-line"><span class="script">Script</span><p>A guard stops direct changes to a design system component and routes them here, so nothing changes the system without a proposal.</p></div></div>
           <div class="tl-panel" role="tabpanel" id="tlp-2" aria-labelledby="tl-2" hidden><h4>2. Record it as new</h4><div class="part-line"><code class="skill">explore-an-idea</code><p>Builds the new piece and marks it as a possible proposal, so the prototype keeps working and the gap is on record.</p></div></div>
           <div class="tl-panel" role="tabpanel" id="tlp-3" aria-labelledby="tl-3" hidden><h4>3. Ask why</h4><div class="part-line"><code class="skill">ask-clearly</code><p>Turns what the team needs to know into short questions in plain words, with the likely answers as options to pick.</p></div></div>
           <div class="tl-panel" role="tabpanel" id="tlp-4" aria-labelledby="tl-4" hidden><h4>4. Propose and triage</h4><div class="part-line"><code class="skill">propose-change</code><p>Checks whether something similar exists or was already decided, writes the proposal with the prototype as evidence, and assesses it: concerns, impact, blast radius and a recommendation.</p></div></div>
           <div class="tl-panel" role="tabpanel" id="tlp-5" aria-labelledby="tl-5" hidden><h4>5. Send to the team</h4><div class="part-line"><code class="skill">send-to-team</code><p>Summarizes the change in plain words, packages it with the prototype and the rules it touches, and opens a review for the team on GitHub.</p></div></div>
-          <div class="tl-panel" role="tabpanel" id="tlp-6" aria-labelledby="tl-6" hidden><h4>6. Remember the decision</h4><div class="part-line"><code class="skill">record-decision</code><p>Writes the team's decision in the decision log, linked to the components it affects.</p></div>
-            <div class="part-line"><span class="script">Script</span><p>Validates every decision entry before it's saved, so the log stays something Claude can read and trust.</p></div></div>
+          <div class="tl-panel" role="tabpanel" id="tlp-6" aria-labelledby="tl-6" hidden><h4>6. The team decides</h4><div class="part-line"><span class="chip-k chip-k--team">Team</span><p>Accepts the proposal or redirects it to what already exists, with the reason. The recommendation helps; the team makes the call.</p></div></div>
+          <div class="tl-panel" role="tabpanel" id="tlp-7" aria-labelledby="tl-7" hidden><h4>7. Remember the decision</h4><div class="part-line"><code class="skill">record-decision</code><p>Writes the team's decision in the decision log, linked to the components it affects.</p></div><div class="part-line"><span class="script">Script</span><p>Validates every decision entry before it's saved, so the log stays something Claude can read and trust.</p></div></div>
+          <div class="tl-panel" role="tabpanel" id="tlp-8" aria-labelledby="tl-8" hidden><h4>8. Next plugin release</h4><div class="part-line"><span class="chip-k chip-k--release">Release</span><p>The decision ships to everyone in the next plugin release, so every designer's Claude reads the same decision log.</p></div></div>
+          <div class="tl-panel" role="tabpanel" id="tlp-9" aria-labelledby="tl-9" hidden><h4>9. Someone asks something similar</h4><div class="part-line"><code class="skill">explore-an-idea</code><p>Checks the decision log before building, so the next prototype starts from what the team already decided.</p></div><div class="part-line"><code class="skill">how-to-use</code><p>Answers questions with the rule and the decision behind it.</p></div><div class="part-line"><code class="skill">propose-change</code><p>Finds that it was already decided, instead of opening a new proposal.</p></div><p class="tl-example"><b>↺ For example:</b> if the team accepts the week grid, the next prototype that needs allowed hours gets the grid straight away. If they redirect it, the next person is pointed to the list, with the team's reason, before they build anything.</p></div>
         </div>
       </div>
       <h3 class="sub-h">What the team receives</h3>
@@ -383,19 +391,6 @@
           </div>
         </div>
       </div>
-
-      <h3 class="sub-h">After the decision, the system remembers</h3>
-      <p class="lead">A decision isn't the end of a proposal. Whether the team accepts it or redirects it, the decision goes into the decision log and ships to everyone in the next plugin release. The next person who asks for something similar gets the answer straight away, without a new proposal or a wait for the team.</p>
-      <figure class="memory" aria-label="Diagram: the team decides, record-decision writes the decision to the decision log, the next plugin release ships it to everyone, and when someone asks something similar, the skills read the decision log and answer from it. The next proposal starts from what the team already decided.">
-        <ol class="memory-row">
-          <li class="memory-node memory-node--team"><small>1</small><strong>The team decides</strong>Accept or redirect, with the reason.</li>
-          <li class="memory-node"><small>2</small><strong><code class="skill">record-decision</code></strong>Writes it to the decision log, linked to the components it affects. A script validates the entry.</li>
-          <li class="memory-node"><small>3</small><strong>Next plugin release</strong>Everyone's Claude reads the same decision log.</li>
-          <li class="memory-node memory-node--ask"><small>4</small><strong>Someone asks something similar</strong><code class="skill">explore-an-idea</code>, <code class="skill">how-to-use</code> and <code class="skill">propose-change</code> check the decision log first, and answer from it.</li>
-        </ol>
-        <p class="memory-return">↺ The next prototype starts from what the team already decided</p>
-      </figure>
-      <p class="memory-example"><b>For example:</b> if the team accepts the week grid, the next prototype that needs allowed hours gets the grid straight away. If they redirect it, the next person is pointed to the list, with the team's reason, before they build anything.</p>
     </section>
   </div>
 
