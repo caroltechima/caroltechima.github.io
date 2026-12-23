@@ -57,6 +57,7 @@
   }
   .nav a { pointer-events: auto; }
   .nav-links { display: flex; gap: 8px; }
+  .nav-name code { font: 600 .95rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
 
   /* Hero: a design canvas */
   .hero {
@@ -121,7 +122,24 @@
   .piece:hover::before, .piece:hover::after,
   .piece.is-dragging::before, .piece.is-dragging::after { opacity: 1; }
 
-  .p-button { background: var(--violet); color: #fff; border-radius: 999px; padding: .8em 1.5em; font-size: 1.15em; }
+  /* Generate: a spinning gradient border and a soft glow, so it invites a click */
+  @property --spin { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  .p-button {
+    color: #fff; border-radius: 999px; padding: .8em 1.5em; font-size: 1.15em;
+    border: 3px solid transparent;
+    background:
+      linear-gradient(var(--violet), var(--violet)) padding-box,
+      conic-gradient(from var(--spin), #3B2BB8, #8F7BFF, #fff, #8F7BFF, #3B2BB8) border-box;
+    box-shadow: 3px 3px 0 var(--ink), 0 0 0 0 rgba(143, 123, 255, 0);
+    animation: spin-border 2.6s linear infinite, glow 2.6s ease-in-out infinite;
+  }
+  .p-button:hover { animation-duration: 1s, 2.6s; }
+  @keyframes spin-border { to { --spin: 360deg; } }
+  @keyframes glow {
+    0%, 100% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 0 rgba(143, 123, 255, 0); }
+    50% { box-shadow: 3px 3px 0 var(--ink), 0 0 22px 4px rgba(143, 123, 255, .5); }
+  }
+  @media (prefers-reduced-motion: reduce) { .p-button { animation: none; } }
   .p-chip { border-radius: 999px; padding: .55em 1.1em; }
   .p-chip--sun { background: var(--sun); }
   .p-chip--mint { background: var(--mint); }
@@ -255,7 +273,7 @@
 <body>
 
 <header class="nav">
-  <a class="pill nav-name" href="#top">Carolina Techima</a>
+  <a class="pill nav-name" href="#top" aria-label="Carolina Techima, back to top"><code>techima@v2026</code></a>
   <nav class="nav-links" aria-label="Main">
     <a class="pill" href="#work">Work</a>
     <a class="pill" href="#about">About</a>
@@ -421,10 +439,11 @@
   // If the physics library can't load, lay the pieces out as a still pile.
   if (!window.Matter) {
     const floor = hero.clientHeight;
-    let x = 24, row = 0;
+    const left = hero.clientWidth > 760 ? Math.round(hero.clientWidth * 0.48) : 24;
+    let x = left, row = 0;
     visiblePieces().forEach(el => {
       const w = el.offsetWidth, h = el.offsetHeight;
-      if (x + w > hero.clientWidth - 24) { x = 24; row++; }
+      if (x + w > hero.clientWidth - 24) { x = left; row++; }
       el.style.transform = `translate(${x}px, ${floor - h - 8 - row * 100}px) rotate(${(Math.random() - .5) * 12}deg)`;
       x += w + 16;
     });
@@ -455,7 +474,9 @@
   }
 
   function placeAbove(item, i) {
-    const x = item.w / 2 + Math.random() * Math.max(1, W - item.w);
+    // Drop on the right side of the hero on wider screens, so the name stays clear.
+    const minX = W > 760 ? W * 0.48 : 0;
+    const x = minX + item.w / 2 + Math.random() * Math.max(1, W - minX - item.w);
     const y = -item.h - i * 70 - Math.random() * 40;
     Body.setPosition(item.body, { x, y });
     Body.setVelocity(item.body, { x: 0, y: 0 });
