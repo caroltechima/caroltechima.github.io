@@ -376,6 +376,44 @@
   .o-compose span { flex: 1; color: var(--o-muted); font-size: 12.5px; }
   .o-send { padding: 6px 12px; border: 0; border-radius: 7px; background: var(--o-text); color: #fff !important; font-size: 12px; font-weight: 600; }
   .o-send:disabled { opacity: .5; cursor: default; }
+
+  /* one row per card: words left, compact mini UI right */
+  .built-grid { grid-template-columns: 1fr; }
+  .built-card--mini { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 12px 40px; }
+  .built-card--mini .obs { margin-top: 0; }
+  .obs { padding: 10px; font-size: 12px; border-radius: 10px; }
+  .obs .o-head { margin-bottom: 8px; }
+  .obs .o-head b { font-size: 12.5px; }
+  .obs .o-chips { gap: 4px; margin-bottom: 8px; }
+  .obs .o-chip { padding: 2px 8px; font-size: 11px; }
+  .obs .o-grid { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
+  .obs .o-tile { padding: 8px 2px 5px; gap: 4px; font-size: 10px; border-radius: 8px; }
+  .obs .o-tile svg { width: 20px; height: 20px; }
+  .obs .o-detail { grid-template-columns: 84px 1fr; gap: 12px; }
+  .obs .o-preview { height: 84px; }
+  .obs .o-name { font-size: 13px; margin-bottom: 6px; }
+  .obs .o-meta { font-size: 11px; gap: 3px 8px; }
+  .obs .o-pill { font-size: 10.5px; padding: 0 6px; }
+  .obs .o-similar button { width: 28px; height: 28px; }
+  .obs .o-search { padding: 5px 8px; margin-bottom: 6px; }
+  .obs .o-search input { font-size: 12px; }
+  .obs .o-result { grid-template-columns: 28px 1fr auto; gap: 8px; padding: 6px 8px; }
+  .obs .o-result svg { width: 18px; height: 18px; }
+  .obs .o-result b { font-size: 12px; }
+  .obs .o-stage { padding: 10px 12px; }
+  .obs .o-row svg { width: 22px; height: 22px; }
+  .obs .o-tokens { margin: 8px 0; gap: 4px; }
+  .obs .o-token { padding: 2px 8px 2px 4px; font-size: 11px; }
+  .obs .o-token i { width: 12px; height: 12px; }
+  .obs .o-export { padding-top: 8px; font-size: 11px; }
+  .obs .o-chat { min-height: 0; gap: 6px; }
+  .obs .o-msg { padding: 6px 9px; font-size: 11.5px; }
+  .obs .o-req { font-size: 11px; }
+  .obs .o-status { font-size: 11px; }
+  .obs .o-compose { margin-top: 8px; padding: 4px 4px 4px 10px; }
+  .obs .o-compose span { font-size: 11.5px; }
+  .obs .o-send { padding: 4px 10px; font-size: 11px; }
+  @media (max-width: 860px) { .built-card--mini { grid-template-columns: 1fr; } .built-card--mini .obs { margin-top: 8px; } }
   @keyframes o-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .o-msg, .o-status { animation: none; } .o-stage, .o-row svg { transition: none; } }
   @media (max-width: 480px) { .o-detail { grid-template-columns: 1fr; } }
@@ -428,10 +466,10 @@
         <article class="stream">
           <div class="stream-head"><h3>Tokens</h3><span class="ship-tag ship-tag--npm" data-after>npm package</span></div>
           <p data-before>Names made sense to the people who created them. Why a token existed, and what replaced an old one, lived in people's heads.</p>
-          <p data-after>Every token carries its own metadata: what it's for, when not to use it and what to use instead, the tokens it pairs with, and the components that use it. Legacy tokens point to their replacement. Agents choose by meaning, not by color. Released as an npm package on Azure Artifacts, so every product installs the same tokens.</p>
+          <p data-after>Every token says what it's for, when not to use it and what to use instead, so agents choose by meaning, not by color. Released as an npm package on Azure Artifacts.</p>
           <div class="sample" aria-hidden="true">
             <div data-before><span class="sw-dot" style="background:#f56451"></span><b>red-7</b><br><span class="k">#f56451</span><br><span class="k">Used for… it depends who you ask</span></div>
-            <div data-after><span class="sw-dot" style="background:#f56451"></span><b>semantic.color.text.error</b><br><span class="k">For:</span> short error messages in a component's error state, like the help text under an input. Passes contrast on all main surfaces.<br><span class="k">Don't:</span> use it for long text or inside an error alert. Use <code>text.primary</code> instead.<br><span class="k">Pairs with:</span> <span class="tag">surface.error</span><span class="tag">icon.error</span><br><span class="k">Used in:</span> 8 components, like input, dropdown and checkbox<br><span class="k">Dark value:</span> red.7, #f56451</div>
+            <div data-after><span class="sw-dot" style="background:#f56451"></span><b>semantic.color.text.error</b><br><span class="k">For:</span> short error messages, like help text under an input<br><span class="k">Don't:</span> long text. Use <code>text.primary</code><br><span class="k">Pairs with:</span> <span class="tag">surface.error</span><span class="tag">icon.error</span></div>
           </div>
         </article>
 
@@ -496,12 +534,12 @@
       <h2>What I helped build</h2>
       <p class="lead">The icons and illustrations area of the Fusion Observatory, the site where our whole design system lives. Five pieces, each one used by people and by the agents that design with the system.</p>
       <ol class="built-grid">
-        <li class="built-card"><h3>A catalogue of every icon and illustration</h3><p>The whole library in one place, filtered by product and type, so each team sees what its product can use.</p><div class="obs" data-mini="catalogue"></div></li>
-        <li class="built-card"><h3>Icon details</h3><p>A page for every icon: sizes, export formats, its products and tags, the other names people use for it, and icons with a similar meaning.</p><div class="obs" data-mini="details"></div></li>
-        <li class="built-card built-card--wide"><div><h3>An alias map and a categories map</h3><p>So an icon can be found by any word people use for it. Every icon has a name, its other names, a category and the products it belongs to, and people and agents search by meaning.</p></div>
+        <li class="built-card built-card--wide built-card--mini"><div><h3>A catalogue of every icon and illustration</h3><p>The whole library in one place, filtered by product and type, so each team sees what its product can use.</p></div><div class="obs" data-mini="catalogue"></div></li>
+        <li class="built-card built-card--wide built-card--mini"><div><h3>Icon details</h3><p>A page for every icon: sizes, export formats, its products and tags, the other names people use for it, and icons with a similar meaning.</p></div><div class="obs" data-mini="details"></div></li>
+        <li class="built-card built-card--wide built-card--mini"><div><h3>An alias map and a categories map</h3><p>So an icon can be found by any word people use for it. Every icon has a name, its other names, a category and the products it belongs to, and people and agents search by meaning.</p></div>
           <div class="obs" data-mini="alias"></div></li>
-        <li class="built-card"><h3>Recolor and export</h3><p>Each team picks a color token and the whole set follows, in light and dark. From any icon they export SVG, PNG or ICO in the sizes they need, already recolored, or copy the SVG.</p><div class="obs" data-mini="recolor"></div></li>
-        <li class="built-card"><h3>Adding an icon through the chat</h3><p>Anyone can ask for a missing icon. The agent finds out it's missing, grabs it from Phosphor directly, prepares the request with them, and the design system team receives a pull request with the requester's name on it.</p><div class="obs" data-mini="chat"></div></li>
+        <li class="built-card built-card--wide built-card--mini"><div><h3>Recolor and export</h3><p>Each team picks a color token and the whole set follows, in light and dark. From any icon they export SVG, PNG or ICO in the sizes they need, already recolored, or copy the SVG.</p></div><div class="obs" data-mini="recolor"></div></li>
+        <li class="built-card built-card--wide built-card--mini"><div><h3>Adding an icon through the chat</h3><p>Anyone can ask for a missing icon. The agent finds out it's missing, grabs it from Phosphor directly, prepares the request with them, and the design system team receives a pull request with the requester's name on it.</p></div><div class="obs" data-mini="chat"></div></li>
         <li class="built-card built-card--wide built-card--shot"><div><h3>One icon per meaning</h3><p>Many icons were different drawings of the same idea. We kept one icon for each meaning and deprecated the rest. Search "trash" and you get <b>trash</b>; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are marked Deprecated, and stay hidden unless you tick Show deprecated.</p></div>
           <img src="../images/icons-deprecated-trash.webp" width="2000" height="913" loading="lazy" alt="The icon catalogue searched for trash, with Show deprecated ticked: 5 results. The trash icon is current; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are each marked Deprecated."></li>
       </ol>
