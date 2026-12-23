@@ -378,7 +378,7 @@
   .o-send:disabled { opacity: .5; cursor: default; }
 
   /* one row per card: words left, compact mini UI right */
-  .built-grid { grid-template-columns: 1fr; }
+  .built-card--half .obs { margin-top: 16px; }
   .built-card--mini { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 12px 40px; }
   .built-card--mini .obs { margin-top: 0; }
   .obs { padding: 10px; font-size: 12px; border-radius: 10px; }
@@ -534,12 +534,12 @@
       <h2>What I helped build</h2>
       <p class="lead">The icons and illustrations area of the Fusion Observatory, the site where our whole design system lives. Five pieces, each one used by people and by the agents that design with the system.</p>
       <ol class="built-grid">
-        <li class="built-card built-card--wide built-card--mini"><div><h3>A catalogue of every icon and illustration</h3><p>The whole library in one place, filtered by product and type, so each team sees what its product can use.</p></div><div class="obs" data-mini="catalogue"></div></li>
-        <li class="built-card built-card--wide built-card--mini"><div><h3>Icon details</h3><p>A page for every icon: sizes, export formats, its products and tags, the other names people use for it, and icons with a similar meaning.</p></div><div class="obs" data-mini="details"></div></li>
+        <li class="built-card built-card--half"><div><h3>A catalogue of every icon and illustration</h3><p>The whole library in one place, filtered by product and type, so each team sees what its product can use.</p></div><div class="obs" data-mini="catalogue"></div></li>
+        <li class="built-card built-card--half"><div><h3>Icon details</h3><p>A page for every icon: sizes, export formats, its products and tags, the other names people use for it, and icons with a similar meaning.</p></div><div class="obs" data-mini="details"></div></li>
         <li class="built-card built-card--wide built-card--mini"><div><h3>An alias map and a categories map</h3><p>So an icon can be found by any word people use for it. Every icon has a name, its other names, a category and the products it belongs to, and people and agents search by meaning.</p></div>
           <div class="obs" data-mini="alias"></div></li>
-        <li class="built-card built-card--wide built-card--mini"><div><h3>Recolor and export</h3><p>Each team picks a color token and the whole set follows, in light and dark. From any icon they export SVG, PNG or ICO in the sizes they need, already recolored, or copy the SVG.</p></div><div class="obs" data-mini="recolor"></div></li>
-        <li class="built-card built-card--wide built-card--mini"><div><h3>Adding an icon through the chat</h3><p>Anyone can ask for a missing icon. The agent finds out it's missing, grabs it from Phosphor directly, prepares the request with them, and the design system team receives a pull request with the requester's name on it.</p></div><div class="obs" data-mini="chat"></div></li>
+        <li class="built-card built-card--half"><div><h3>Recolor and export</h3><p>Each team picks a color token and the whole set follows, in light and dark. From any icon they export SVG, PNG or ICO in the sizes they need, already recolored, or copy the SVG.</p></div><div class="obs" data-mini="recolor"></div></li>
+        <li class="built-card built-card--half"><div><h3>Adding an icon through the chat</h3><p>Anyone can ask for a missing icon. The agent finds out it's missing, grabs it from Phosphor directly, prepares the request with them, and the design system team receives a pull request with the requester's name on it.</p></div><div class="obs" data-mini="chat"></div></li>
         <li class="built-card built-card--wide built-card--shot"><div><h3>One icon per meaning</h3><p>Many icons were different drawings of the same idea. We kept one icon for each meaning and deprecated the rest. Search "trash" and you get <b>trash</b>; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are marked Deprecated, and stay hidden unless you tick Show deprecated.</p></div>
           <img src="../images/icons-deprecated-trash.webp" width="2000" height="913" loading="lazy" alt="The icon catalogue searched for trash, with Show deprecated ticked: 5 results. The trash icon is current; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are each marked Deprecated."></li>
       </ol>
