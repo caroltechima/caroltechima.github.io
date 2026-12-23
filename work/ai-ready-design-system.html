@@ -212,6 +212,10 @@
     padding: 22px; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper);
     box-shadow: 4px 4px 0 var(--ink); transition: background-color .25s;
   }
+  .stream-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+  .ship-tag { font-size: .8rem; font-weight: 700; padding: 2px 12px; border: 2px solid var(--ink); border-radius: 999px; white-space: nowrap; }
+  .ship-tag--npm { background: var(--sun); }
+  .ship-tag--plugin { background: var(--violet); color: #fff; }
   .stream h3 { font-size: 1.4rem; font-weight: 800; font-stretch: 85%; line-height: 1.1; }
   .stream p { font-size: 1rem; line-height: 1.5; }
   .is-after .stream { background: #F4FFFA; }
@@ -292,6 +296,8 @@
   .built-card--wide::before { grid-column: 1 / -1; }
   .sample--on { border-style: solid; border-color: var(--ink); background: var(--canvas); margin-top: 0; min-height: 0; }
   .illus-tag { font-size: .8rem; }
+  .built-card--shot { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .built-card--shot img { width: 100%; height: auto; display: block; border: 2px solid var(--ink); border-radius: 12px; }
 
   /* Context */
   .section.context { margin-top: clamp(16px, 3vw, 40px); padding-top: clamp(56px, 8vw, 96px); border-top: 2px dashed var(--muted); }
@@ -339,9 +345,9 @@
 
       <div class="streams" id="streams">
         <article class="stream">
-          <h3>Tokens</h3>
+          <div class="stream-head"><h3>Tokens</h3><span class="ship-tag ship-tag--npm" data-after>npm package</span></div>
           <p data-before>Names made sense to the people who created them. Why a token existed, and what replaced an old one, lived in people's heads.</p>
-          <p data-after>Every token carries its own metadata: what it's for, when not to use it and what to use instead, the tokens it pairs with, and the components that use it. Legacy tokens point to their replacement. Agents choose by meaning, not by color.</p>
+          <p data-after>Every token carries its own metadata: what it's for, when not to use it and what to use instead, the tokens it pairs with, and the components that use it. Legacy tokens point to their replacement. Agents choose by meaning, not by color. Released as an npm package on Azure Artifacts, so every product installs the same tokens.</p>
           <div class="sample" aria-hidden="true">
             <div data-before><span class="sw-dot" style="background:#f56451"></span><b>red-7</b><br><span class="k">#f56451</span><br><span class="k">Used for… it depends who you ask</span></div>
             <div data-after><span class="sw-dot" style="background:#f56451"></span><b>semantic.color.text.error</b><br><span class="k">For:</span> short error messages in a component's error state, like the help text under an input. Passes contrast on all main surfaces.<br><span class="k">Don't:</span> use it for long text or inside an error alert. Use <code>text.primary</code> instead.<br><span class="k">Pairs with:</span> <span class="tag">surface.error</span><span class="tag">icon.error</span><br><span class="k">Used in:</span> 8 components, like input, dropdown and checkbox<br><span class="k">Dark value:</span> red.7, #f56451</div>
@@ -349,9 +355,9 @@
         </article>
 
         <article class="stream">
-          <h3>Icons</h3>
+          <div class="stream-head"><h3>Icons</h3><span class="ship-tag ship-tag--npm" data-after>npm package</span></div>
           <p data-before>A big library you browsed by eye. If you didn't know an icon's name, you didn't find it.</p>
-          <p data-after>Every icon has a name, the other words people use for it, a category and the product it belongs to. People and agents search by meaning, anyone can add a missing icon through the chat, and teams can recolor icons to fit their product.</p>
+          <p data-after>Every icon has a name, the other words people use for it, a category and the product it belongs to. People and agents search by meaning, anyone can add a missing icon through the chat, and teams can recolor icons to fit their product. Released as an npm package on Azure Artifacts, so every product installs the same icons.</p>
           <div class="sample" aria-hidden="true">
             <div data-before><b>icon-142.svg</b><br><span class="k">No description</span><br><span class="k">Search "put away": no results</span></div>
             <div data-after><b>archive</b><br><span class="k">Also found as:</span> <span class="tag">put away</span><span class="tag">store</span><span class="tag">box</span><br><span class="k">Category:</span> Actions<br><span class="k">Product:</span> Shared by all products</div>
@@ -359,7 +365,7 @@
         </article>
 
         <article class="stream">
-          <h3>Component contracts</h3>
+          <div class="stream-head"><h3>Component contracts</h3><span class="ship-tag ship-tag--plugin" data-after>plugin</span></div>
           <p data-before>Guidance spread across docs, Figma descriptions and review comments.</p>
           <p data-after>One contract per component: what it's for, its parts, when to use it and when not to. Written once, read by people and agents.</p>
           <div class="sample" aria-hidden="true">
@@ -369,7 +375,7 @@
         </article>
 
         <article class="stream">
-          <h3>Token rule book</h3>
+          <div class="stream-head"><h3>Token rule book</h3><span class="ship-tag ship-tag--plugin" data-after>plugin</span></div>
           <p data-before>Rules people learned by getting feedback in design reviews.</p>
           <p data-after>Written rules for which token family goes on which property, applied automatically to any screen.</p>
           <div class="sample" aria-hidden="true">
@@ -415,6 +421,8 @@
           <div class="sample sample--on" aria-hidden="true"><b>archive</b><br><span class="k">Also found as:</span> <span class="tag">put away</span><span class="tag">store</span><span class="tag">box</span><br><span class="k">Category:</span> Actions<br><span class="k">Product:</span> Shared by all products<br><span class="k illus-tag">Illustrative example</span></div></li>
         <li class="built-card"><h3>Recolor and export</h3><p>Each team picks a color token and the whole set follows, in light and dark. From any icon they export SVG, PNG or ICO in the sizes they need, already recolored, or copy the SVG.</p></li>
         <li class="built-card"><h3>Adding an icon through the chat</h3><p>Anyone can ask for a missing icon. The agent finds out it's missing, grabs it from Phosphor directly, prepares the request with them, and the design system team receives a pull request with the requester's name on it.</p></li>
+        <li class="built-card built-card--wide built-card--shot"><div><h3>One icon per meaning</h3><p>Many icons were different drawings of the same idea. We kept one icon for each meaning and deprecated the rest. Search "trash" and you get <b>trash</b>; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are marked Deprecated, and stay hidden unless you tick Show deprecated.</p></div>
+          <img src="../images/icons-deprecated-trash.webp" width="2000" height="913" loading="lazy" alt="The icon catalogue searched for trash, with Show deprecated ticked: 5 results. The trash icon is current; ic-trash, ic_delete, ic_delete_sweep and ic_delete_forever are each marked Deprecated."></li>
       </ol>
 
       <div class="split split--sub">
@@ -441,6 +449,7 @@
             <li>Ask for it in the chat.</li>
             <li>The agent finds out it's missing, grabs from Phosphor directly and prepares the request with you: name, products, color, search terms.</li>
             <li>The design system team gets a pull request with your name on it.</li>
+            <li>Once the design system team approves it, a new version of the icons npm package is released with the icon in it.</li>
           </ol>
         </div>
       </div>
@@ -462,7 +471,7 @@
         <video controls muted playsinline preload="metadata" aria-label="Screen recording: the icon catalogue filtered by product, recolored with the error color token, compared with the default colors, shown in light and dark, then an icon's details, export options, aliases, and an export already recolored."><source src="../videos/recolor-icons.mp4" type="video/mp4"><source src="recolor-icons.mp4" type="video/mp4"></video>
         <figcaption><b>Recolor and export.</b> Filter by product, recolor the set with one token, check light and dark, then export in any format and size.</figcaption>
         </figure>
-      <p class="illus">Product names are changed in the recordings.</p>
+      <p class="illus">Product and account names are changed in the recordings.</p>
     </section>
 
     <section class="section">
@@ -470,7 +479,6 @@
       <p class="lead">Anyone can find an icon by the words they'd use for it, get it in their product's colors and format, and add a missing one by asking in the chat. AI agents search the same catalogue, so prototypes use real icons instead of made-up ones.</p>
       <div class="numbers">
         <div class="number"><b>2,000+</b>icons across 6 products, findable by any word people use for them</div>
-        <div class="number"><b>5 → 3</b>steps to add an icon, starting from a chat message</div>
       </div>
     </section>
 
