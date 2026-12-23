@@ -239,43 +239,6 @@
   .contact .pill { font-size: 1.125rem; padding: .55em 1.3em; }
   .footer { margin-top: clamp(72px, 10vw, 128px); font-size: .9rem; opacity: .85; }
 
-  /* Hero link to the year page */
-  .hero-cta { margin-top: 24px; background: var(--violet); color: #fff; }
-  .hero-cta:hover { background: var(--ink); }
-
-  /* The year in three clips */
-  .year {
-    margin-bottom: clamp(64px, 9vw, 120px);
-    padding: clamp(20px, 3vw, 40px);
-    border: 2px solid var(--ink); border-radius: 24px;
-    background-color: var(--canvas);
-    background-image: radial-gradient(circle, var(--dots) 1.2px, transparent 1.4px);
-    background-size: 20px 20px;
-  }
-  .year-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: clamp(20px, 3vw, 32px); }
-  .year-head h3 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 800; font-stretch: 85%; line-height: 1; }
-  .year-head p { max-width: 48ch; margin-top: 10px; }
-  .year-head .pill { background: var(--sun); }
-  .year-head .pill:hover { background: var(--paper); }
-  .clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
-  .clip[hidden] { display: none; }
-  .clip-screen { position: relative; }
-  .clip video { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); background: var(--ink); cursor: pointer; }
-  .clip-toggle {
-    position: absolute; right: 10px; bottom: 10px;
-    display: grid; place-items: center; width: 36px; height: 36px;
-    border: 2px solid var(--ink); border-radius: 50%; background: var(--paper);
-    font: 700 .85rem/1 var(--font); color: var(--ink); cursor: pointer;
-  }
-  .clip-toggle:hover { background: var(--sun); }
-  .clip figcaption { margin-top: 14px; font-size: 1rem; }
-  .clip figcaption b { display: block; font-size: 1.1rem; line-height: 1.2; margin: 6px 0 4px; }
-  .clip figcaption a { font-weight: 600; }
-  .clip .part-tag { margin: 0; font-size: .8rem; padding: 0 10px; }
-
-  @media (max-width: 960px) {
-    .clips { grid-template-columns: 1fr; max-width: 640px; }
-  }
   @media (max-width: 860px) {
     .project, .about { grid-template-columns: 1fr; }
     .flow { grid-template-columns: 1fr; justify-items: stretch; }
@@ -305,7 +268,6 @@
     <div class="hero-copy">
       <h1 class="hero-name"><span>Carolina</span><span>Techima</span></h1>
       <p class="hero-intro">UX/UI designer and design engineer. Lately I teach AI agents and prototyping tools to design with a real design system.</p>
-      <a class="pill hero-cta" href="work/year-2026.html">▶ My 2026 in the design system</a>
     </div>
 
     <div class="playground" id="playground" aria-hidden="true">
@@ -328,39 +290,6 @@
   <section class="section work" id="work">
     <h2 class="section-title">Selected work</h2>
     <p class="series-intro">Three pieces of one effort: getting a design system ready for AI, then putting it to work for designers and PMs.</p>
-
-    <div class="year" id="year">
-      <div class="year-head">
-        <div>
-          <h3>The year in three clips</h3>
-          <p>Screen recordings of the work in use. They play muted while you scroll; select one to pause it.</p>
-        </div>
-        <a class="pill" href="work/year-2026.html">Read the whole year</a>
-      </div>
-      <div class="clips">
-        <figure class="clip">
-          <div class="clip-screen">
-            <video muted loop playsinline preload="none" poster="videos/posters/add-icon.jpg" aria-label="Screen recording: someone asks the Observatory chat for a bread icon. The agent prepares the request, and the design system team gets a pull request with the requester's name on it."><source src="videos/add-icon.mp4" type="video/mp4"><source src="work/add-icon.mp4" type="video/mp4"></video>
-            <button class="clip-toggle" type="button" aria-label="Play">▶</button>
-          </div>
-          <figcaption><span class="part-tag">Part 1</span><b>Add an icon through the chat</b>From "I need a bread icon" to a pull request. <a href="work/ai-ready-design-system.html#icons">Case study</a></figcaption>
-        </figure>
-        <figure class="clip">
-          <div class="clip-screen">
-            <video muted loop playsinline preload="none" poster="videos/posters/recolor-icons.jpg" aria-label="Screen recording: the icon catalogue recolored with one color token, checked in light and dark, then exported."><source src="videos/recolor-icons.mp4" type="video/mp4"><source src="work/recolor-icons.mp4" type="video/mp4"></video>
-            <button class="clip-toggle" type="button" aria-label="Play">▶</button>
-          </div>
-          <figcaption><span class="part-tag">Part 1</span><b>Recolor and export icons</b>One color token recolors the whole set, in light and dark. <a href="work/ai-ready-design-system.html#icons">Case study</a></figcaption>
-        </figure>
-        <figure class="clip">
-          <div class="clip-screen">
-            <video muted loop playsinline preload="none" poster="videos/posters/contribution-model.jpg" aria-label="Screen recording: Claude finds nothing in the design system for a week-hours grid, records it as new, and the design system team receives the proposal triaged."><source src="videos/contribution-model.mp4" type="video/mp4"><source src="work/contribution-model.mp4" type="video/mp4"></video>
-            <button class="clip-toggle" type="button" aria-label="Play">▶</button>
-          </div>
-          <figcaption><span class="part-tag">Part 3</span><b>From a gap to a triaged proposal</b>The team gets it with a recommendation to accept or redirect. <a href="work/contribution-model.html">Case study</a></figcaption>
-        </figure>
-      </div>
-    </div>
 
     <article class="project">
       <div>
@@ -683,53 +612,6 @@
 
   const init = () => { lastWidth = hero.clientWidth; build(reduceMotion.matches); };
   Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(init);
-})();
-</script>
-<script>
-// The year in three clips: play muted while on screen, pause when scrolled away or when selected.
-// With reduced motion, nothing plays until someone selects a clip.
-(function () {
-  const block = document.getElementById('year');
-  const clips = [...block.querySelectorAll('.clip')];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  clips.forEach(fig => {
-    const video = fig.querySelector('video');
-    const toggle = fig.querySelector('.clip-toggle');
-    fig.userPaused = reduceMotion;
-
-    const sync = () => {
-      const playing = !video.paused;
-      toggle.textContent = playing ? '❚❚' : '▶';
-      toggle.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-    };
-    video.addEventListener('play', sync);
-    video.addEventListener('pause', sync);
-
-    const flip = () => {
-      if (video.paused) { fig.userPaused = false; video.play().catch(() => {}); }
-      else { fig.userPaused = true; video.pause(); }
-    };
-    toggle.addEventListener('click', flip);
-    video.addEventListener('click', flip);
-
-    // Tries videos/ first, then work/. Hides the clip only if neither file exists.
-    const sources = video.querySelectorAll('source');
-    sources[sources.length - 1].addEventListener('error', () => {
-      fig.hidden = true;
-      if (clips.every(c => c.hidden)) block.querySelector('.clips').hidden = true;
-    });
-  });
-
-  if (!('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(({ target: fig, isIntersecting }) => {
-      const video = fig.querySelector('video');
-      if (isIntersecting && !fig.userPaused) video.play().catch(() => {});
-      else if (!isIntersecting) video.pause();
-    });
-  }, { threshold: 0.6 });
-  clips.forEach(fig => io.observe(fig));
 })();
 </script>
 </body>
